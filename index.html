@@ -10,106 +10,114 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   </head>
   <body>
-    <nav class="desktop_navbar">
-      <a href="https://minecraft.wiki/" class="desktop_navbar_link">MC Wiki</a>
-      <a href="https://discord.gg/h6FkEYSUWT" class="desktop_navbar_link">Discord</a>
-    </nav>
-    <div class="mobile_navbar">
-      <div id="mobile_navbar_links">
-        <a class="mobile_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
-        <a class="mobile_navbar_link" href="https://discord.gg/h6FkEYSUWT">Discord</a>
-      </div>
-      <div class="icon" id="mobile_navbar_toggle" role="button" tabindex="0" aria-label="Toggle navigation" aria-controls="mobile_navbar_links" aria-expanded="false">
-        <i class="fa fa-bars"></i>
-      </div>
-    </div>
-    <div class="mainflex">
-      <div class="main1">
-        <div class="main1_description">
-          <p>A perfect pvp and survival server for you</p>
+    <div class="phone_shell">
+      <div class="phone_screen">
+        <div class="phone_statusbar" aria-hidden="true">
+          <span>9:41</span>
+          <span class="phone_statusbar_icons">● ● ●</span>
         </div>
-        <div class="main1_ipcopier_div">
-          <button class="main1_ipcopier" id="copy_server_ip" type="button">
-            <span class="main1_ipcopier_text1">Server IP</span>
-            <br>
-            <span class="main1_ipcopier_text2">Click to copy</span>
-          </button>
-        </div>
-      </div>
-      <section class="market" aria-labelledby="market-title">
-        <div class="market_scene" aria-hidden="true">
-          <span class="market_cloud market_cloud_one"></span>
-          <span class="market_cloud market_cloud_two"></span>
-          <span class="market_sun"></span>
-          <div class="market_island">
-            <span class="market_cube market_cube_one"></span>
-            <span class="market_cube market_cube_two"></span>
-            <span class="market_cube market_cube_three"></span>
+        <nav class="desktop_navbar">
+          <a href="https://minecraft.wiki/" class="desktop_navbar_link">MC Wiki</a>
+          <a href="https://discord.gg/h6FkEYSUWT" class="desktop_navbar_link">Discord</a>
+        </nav>
+        <div class="mobile_navbar">
+          <div id="mobile_navbar_links">
+            <a class="mobile_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
+            <a class="mobile_navbar_link" href="https://discord.gg/h6FkEYSUWT">Discord</a>
+          </div>
+          <div class="icon" id="mobile_navbar_toggle" role="button" tabindex="0" aria-label="Toggle navigation" aria-controls="mobile_navbar_links" aria-expanded="false">
+            <i class="fa fa-bars"></i>
           </div>
         </div>
-        <div class="market_content">
-          <span class="market_label">Server shop</span>
-          <h2 class="market_title" id="market-title">MARKET</h2>
-          <span class="market_status">Buy keys and crates</span>
+        <div class="mainflex">
+          <div class="main1">
+            <div class="main1_description">
+              <p>A perfect pvp and survival server for you</p>
+            </div>
+            <div class="main1_ipcopier_div">
+              <button class="main1_ipcopier" id="copy_server_ip" type="button">
+                <span class="main1_ipcopier_text1">Server IP</span>
+                <br>
+                <span class="main1_ipcopier_text2">Click to copy</span>
+              </button>
+            </div>
+          </div>
+          <section class="market" aria-labelledby="market-title">
+            <div class="market_scene" aria-hidden="true">
+              <span class="market_cloud market_cloud_one"></span>
+              <span class="market_cloud market_cloud_two"></span>
+              <span class="market_sun"></span>
+              <div class="market_island">
+                <span class="market_cube market_cube_one"></span>
+                <span class="market_cube market_cube_two"></span>
+                <span class="market_cube market_cube_three"></span>
+              </div>
+            </div>
+            <div class="market_content">
+              <span class="market_label">Server shop</span>
+              <h2 class="market_title" id="market-title">MARKET</h2>
+              <span class="market_status">Buy keys and crates</span>
+            </div>
+          </section>
+          <section class="shop_items" aria-labelledby="shop-items-title">
+            <div class="shop_items_heading">
+              <span class="shop_items_label">Buy here</span>
+              <h2 id="shop-items-title">SHOP ITEMS</h2>
+            </div>
+            <ol class="shop_items_list">
+              <li class="shop_item">
+                <img class="shop_item_image" src="media/shop/common-key.svg" alt="Common key">
+                <div class="shop_item_text">
+                  <h3>Common key</h3>
+                  <p>$ 1.99</p>
+                </div>
+              </li>
+              <li class="shop_item">
+                <img class="shop_item_image" src="media/shop/epic-key.svg" alt="Epic key">
+                <div class="shop_item_text">
+                  <h3>Epic key</h3>
+                  <p>$ 3.99</p>
+                </div>
+              </li>
+              <li class="shop_item">
+                <img class="shop_item_image" src="media/shop/legendary-key.svg" alt="Legendary key">
+                <div class="shop_item_text">
+                  <h3>Legendary key</h3>
+                  <p>$ 5.99</p>
+                </div>
+              </li>
+              <li class="shop_item">
+                <img class="shop_item_image" src="media/shop/common-crate.svg" alt="Common crate">
+                <div class="shop_item_text">
+                  <h3>Common crate</h3>
+                  <p>$ 2.50</p>
+                </div>
+              </li>
+              <li class="shop_item">
+                <img class="shop_item_image" src="media/shop/epic-crate.svg" alt="Epic crate">
+                <div class="shop_item_text">
+                  <h3>Epic crate</h3>
+                  <p>$ 4.99</p>
+                </div>
+              </li>
+              <li class="shop_item">
+                <img class="shop_item_image" src="media/shop/legendary-crate.svg" alt="Legendary crate">
+                <div class="shop_item_text">
+                  <h3>Legendary crate</h3>
+                  <p>$ 7.99</p>
+                </div>
+              </li>
+              <li class="shop_item">
+                <img class="shop_item_image" src="media/shop/op-pass.svg" alt="OP Pass">
+                <div class="shop_item_text">
+                  <h3>OP Pass</h3>
+                  <p>$ 15.50</p>
+                </div>
+              </li>
+            </ol>
+          </section>
         </div>
-      </section>
-      <section class="shop_items" aria-labelledby="shop-items-title">
-        <div class="shop_items_heading">
-          <span class="shop_items_label">Buy here</span>
-          <h2 id="shop-items-title">SHOP ITEMS</h2>
-        </div>
-        <ol class="shop_items_list">
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/common-key.svg" alt="Common key">
-            <div class="shop_item_text">
-              <h3>Common key</h3>
-              <p>$ 1.99</p>
-            </div>
-          </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/epic-key.svg" alt="Epic key">
-            <div class="shop_item_text">
-              <h3>Epic key</h3>
-              <p>$ 3.99</p>
-            </div>
-          </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/legendary-key.svg" alt="Legendary key">
-            <div class="shop_item_text">
-              <h3>Legendary key</h3>
-              <p>$ 5.99</p>
-            </div>
-          </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/common-crate.svg" alt="Common crate">
-            <div class="shop_item_text">
-              <h3>Common crate</h3>
-              <p>$ 2.50</p>
-            </div>
-          </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/epic-crate.svg" alt="Epic crate">
-            <div class="shop_item_text">
-              <h3>Epic crate</h3>
-              <p>$ 4.99</p>
-            </div>
-          </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/legendary-crate.svg" alt="Legendary crate">
-            <div class="shop_item_text">
-              <h3>Legendary crate</h3>
-              <p>$ 7.99</p>
-            </div>
-          </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/op-pass.svg" alt="OP Pass">
-            <div class="shop_item_text">
-              <h3>OP Pass</h3>
-              <p>$ 15.50</p>
-            </div>
-          </li>
-        </ol>
-      </section>
+      </div>
     </div>
     <script>
       const mobileNavbarToggle = document.getElementById("mobile_navbar_toggle");
