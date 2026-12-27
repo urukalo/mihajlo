@@ -721,7 +721,7 @@ body::before {
     line-height: 1.5;
 }
 
-.shop_paypal_payment {
+.shop_checkout_payment {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -733,28 +733,28 @@ body::before {
     box-shadow: 5px 5px 0 #130e09;
 }
 
-.shop_paypal_payment[hidden] {
+.shop_checkout_payment[hidden] {
     display: none;
 }
 
-.shop_paypal_payment span,
-.shop_paypal_payment p {
+.shop_checkout_payment span,
+.shop_checkout_payment p {
     color: rgba(255, 255, 255, .72);
 }
 
-.shop_paypal_payment span {
+.shop_checkout_payment span {
     font-family: 'Press Start 2P', monospace;
     font-size: .65rem;
 }
 
-.shop_paypal_payment strong {
+.shop_checkout_payment strong {
     color: #fff4d1;
     font-family: 'Press Start 2P', monospace;
     font-size: clamp(1rem, 3vw, 1.5rem);
     text-align: right;
 }
 
-.shop_paypal_link {
+.shop_checkout_link {
     grid-column: 1 / -1;
     display: block;
     padding: .85rem 1.25rem;
@@ -769,17 +769,17 @@ body::before {
     box-shadow: 5px 5px 0 #130e09;
 }
 
-.shop_paypal_link:hover,
-.shop_paypal_link:focus-visible {
+.shop_checkout_link:hover,
+.shop_checkout_link:focus-visible {
     background: #63c759;
 }
 
-.shop_paypal_link:focus-visible {
+.shop_checkout_link:focus-visible {
     outline: 4px solid #fff4d1;
     outline-offset: 4px;
 }
 
-.shop_paypal_payment p {
+.shop_checkout_payment p {
     grid-column: 1 / -1;
     margin: 0;
     font-size: .85rem;
