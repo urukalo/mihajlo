@@ -804,6 +804,74 @@ body::before {
     line-height: 1.5;
 }
 
+.shop_provider_payment {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .75rem 1rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 3px solid #55b84b;
+    background: #292b27;
+    box-shadow: 5px 5px 0 #130e09;
+}
+
+.shop_provider_payment[hidden] {
+    display: none;
+}
+
+.shop_provider_payment span {
+    color: rgba(255, 255, 255, .72);
+    font-family: 'Press Start 2P', monospace;
+    font-size: .65rem;
+}
+
+.shop_provider_payment strong {
+    color: #fff4d1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    text-align: right;
+}
+
+.shop_provider_links {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.shop_provider_links a {
+    display: block;
+    padding: .85rem 1rem;
+    border: 3px solid #24170f;
+    background: #55b84b;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: .65rem;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 #130e09;
+}
+
+.shop_provider_links a:hover,
+.shop_provider_links a:focus-visible {
+    background: #63c759;
+}
+
+.shop_provider_links a:focus-visible {
+    outline: 4px solid #fff4d1;
+    outline-offset: 4px;
+}
+
+.shop_provider_payment p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: rgba(255, 255, 255, .72);
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
 .shop_ticket {
     margin-top: 2rem;
     padding: 1.5rem;

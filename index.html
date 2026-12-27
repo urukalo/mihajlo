@@ -103,6 +103,9 @@
             <option value="paypal">PayPal</option>
             <option value="google-pay">Google Pay</option>
             <option value="apple-pay">Apple Pay</option>
+            <option value="nlb">NLB</option>
+            <option value="otp">OTP</option>
+            <option value="erste">Erste</option>
             <option value="banking-app">Banking app</option>
             <option value="card">Card</option>
           </select>
@@ -127,6 +130,18 @@
             Pay with PayPal
           </a>
           <p>You will complete payment securely on PayPal.</p>
+        </div>
+        <div class="shop_provider_payment" id="shop_provider_payment" hidden>
+          <span>Other payment providers</span>
+          <strong id="shop_provider_total">$0.00</strong>
+          <div class="shop_provider_links">
+            <a href="https://pay.google.com/" target="_blank" rel="noopener noreferrer">Google Pay</a>
+            <a href="https://www.apple.com/apple-pay/" target="_blank" rel="noopener noreferrer">Apple Pay</a>
+            <a href="https://www.nlbgroup.com/" target="_blank" rel="noopener noreferrer">NLB</a>
+            <a href="https://www.otpbank.hr/" target="_blank" rel="noopener noreferrer">OTP</a>
+            <a href="https://www.erstebank.hr/" target="_blank" rel="noopener noreferrer">Erste</a>
+          </div>
+          <p>Open your provider's official secure payment or banking page. You must enter the merchant account details there.</p>
         </div>
       </section>
       <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
@@ -250,6 +265,8 @@
       const shopPayPalPayment = document.getElementById("shop_paypal_payment");
       const shopPayPalTotal = document.getElementById("shop_paypal_total");
       const shopPayPalLink = document.getElementById("shop_paypal_link");
+      const shopProviderPayment = document.getElementById("shop_provider_payment");
+      const shopProviderTotal = document.getElementById("shop_provider_total");
 
       function updatePayPalPayment() {
         const total = selectedItems.reduce(
@@ -261,6 +278,16 @@
         shopPayPalTotal.textContent = `$${total.toFixed(2)}`;
         shopPayPalLink.href =
           `https://paypal.me/example.me/${total.toFixed(2)}`;
+      }
+
+      function updateProviderPayment() {
+        const total = selectedItems.reduce(
+          (sum, item) => sum + Number.parseFloat(item.price.replace("$", "")),
+          0
+        );
+
+        shopProviderPayment.hidden = selectedItems.length === 0;
+        shopProviderTotal.textContent = `$${total.toFixed(2)}`;
       }
 
       function generateTicket() {
@@ -313,6 +340,7 @@
         });
 
         button.addEventListener("click", updatePayPalPayment);
+        button.addEventListener("click", updateProviderPayment);
       });
     </script>
   </body>
