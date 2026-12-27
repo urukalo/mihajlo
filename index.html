@@ -26,7 +26,7 @@
     <div class="mainflex">
       <div class="main1">
         <div class="main1_description">
-          <p>A perfect pvp and survival server for you</p>
+          <p>A perfect PVP and survival server for you</p>
         </div>
         <div class="main1_placeholders">
           <span class="main1_placeholder">
@@ -65,6 +65,59 @@
           <span class="market_label">Server shop</span>
           <h2 class="market_title" id="market-title">MARKET</h2>
           <span class="market_status">Buy keys and crates</span>
+        </div>
+      </section>
+      <section class="shop_login" aria-labelledby="shop-login-title">
+        <div class="shop_login_heading">
+          <span class="shop_login_label">Shop access</span>
+          <h2 id="shop-login-title">LOGIN &amp; CHECKOUT</h2>
+          <p>Use an email for your receipt and choose a payment provider. You will enter payment details only on that provider's secure checkout.</p>
+        </div>
+        <form class="shop_login_form" id="shop_login_form">
+          <label for="shop_email">Gmail or account email</label>
+          <input id="shop_email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+          <label for="shop_phone">Phone number</label>
+          <input id="shop_phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 0100" required>
+
+          <label for="shop_region">World region</label>
+          <select id="shop_region" name="region" autocomplete="country-name" required>
+            <option value="">Choose a region</option>
+            <option value="africa">Africa</option>
+            <option value="asia">Asia</option>
+            <option value="europe">Europe</option>
+            <option value="north-america">North America</option>
+            <option value="south-america">South America</option>
+            <option value="oceania">Oceania</option>
+          </select>
+
+          <label for="shop_payment">Payment provider</label>
+          <select id="shop_payment" name="payment" required>
+            <option value="">Choose a provider</option>
+            <option value="paypal">PayPal</option>
+            <option value="google-pay">Google Pay</option>
+            <option value="apple-pay">Apple Pay</option>
+            <option value="banking-app">Banking app</option>
+            <option value="card">Card</option>
+          </select>
+
+          <label for="shop_card_type">Card type</label>
+          <select id="shop_card_type" name="card_type" required>
+            <option value="">Choose a card type</option>
+            <option value="visa">Visa</option>
+            <option value="mastercard">Mastercard</option>
+            <option value="amex">American Express</option>
+            <option value="discover">Discover</option>
+            <option value="other">Other / not applicable</option>
+          </select>
+
+          <button class="shop_login_submit" type="submit">Continue &amp; generate ticket</button>
+          <p class="shop_login_safety">This demo never asks for passwords, card numbers, or banking-account numbers.</p>
+        </form>
+        <div class="shop_ticket" id="shop_ticket" aria-live="polite" hidden>
+          <span>Your shop ticket</span>
+          <strong id="shop_ticket_number"></strong>
+          <p>Keep this ticket for your purchase support request.</p>
         </div>
       </section>
       <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
@@ -157,6 +210,25 @@
         copyServerIpButton.after(popup);
 
         setTimeout(() => popup.remove(), 1000);
+      });
+
+      const shopLoginForm = document.getElementById("shop_login_form");
+      const shopTicket = document.getElementById("shop_ticket");
+      const shopTicketNumber = document.getElementById("shop_ticket_number");
+
+      function generateTicket() {
+        const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const values = new Uint32Array(6);
+        crypto.getRandomValues(values);
+
+        return "#" + Array.from(values, value => characters[value % characters.length]).join("");
+      }
+
+      shopLoginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        shopTicketNumber.textContent = generateTicket();
+        shopTicket.hidden = false;
+        shopTicket.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     </script>
   </body>
