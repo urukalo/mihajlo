@@ -205,6 +205,14 @@ body::before {
     flex-direction: column;
 }
 
+.server_fairness_notice {
+    margin: 2rem 1rem 1rem;
+    color: rgba(255, 255, 255, .55);
+    font-size: .7rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
 .main1 {
     padding-top: calc(var(--nice-padding) + 2rem);
     display:flex;
