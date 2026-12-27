@@ -1,87 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8"> 
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pepper PVP</title>
+    <title>Pepper PVP</title>
     <link rel="stylesheet" href="media/style.css">
     <link href="https://fonts.bunny.net/css?family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   </head>
   <body>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <nav class="desktop_navbar">
       <a href="https://minecraft.wiki/" class="desktop_navbar_link">MC Wiki</a>
       <a href="https://discord.gg/h6FkEYSUWT" class="desktop_navbar_link">Discord</a>
-      </div>
     </nav>
     <div class="mobile_navbar">
       <div id="mobile_navbar_links">
-          <a class="mobile_navbar_link" onclick="mobile_navbar_link_hider()" href="https://minecraft.wiki/">Minecraft Wiki</a>
-          <a class="mobile_navbar_link scroll" onclick="mobile_navbar_link_hider()" href="#discord">Community</a>
-          <a class="mobile_navbar_link" onclick="mobile_navbar_link_hider()" href="https://www.minecraft.net">Minecraft</a>
-          <a class="mobile_navbar_link scroll" onclick="mobile_navbar_link_hider()" href="#about">About Us</a>
-          <a class="mobile_navbar_link scroll" onclick="mobile_navbar_link_hider()" href="#join">Join Us</a>
-        </div>
-        <div class="icon" onclick="mobile_navbar_link_hider()">
-            <i class="fa fa-bars"></i>
-        </div>
-        <script>
-            function mobile_navbar_link_hider() {
-            var x = document.getElementById("mobile_navbar_links");
-            if (x.style.display === "flex") {
-                x.style.display = "none";
-            } else {
-                x.style.display = "flex";
-            }
-            } 
-        </script>
+        <a class="mobile_navbar_link" href="https://minecraft.wiki/">Minecraft Wiki</a>
+        <a class="mobile_navbar_link" href="https://discord.gg/h6FkEYSUWT">Discord</a>
+        <a class="mobile_navbar_link" href="https://www.minecraft.net">Minecraft</a>
+      </div>
+      <div class="icon" id="mobile_navbar_toggle" role="button" tabindex="0" aria-label="Toggle navigation" aria-controls="mobile_navbar_links" aria-expanded="false">
+        <i class="fa fa-bars"></i>
+      </div>
     </div>
     <div class="mainflex">
       <div class="main1">
         <div class="main1_description">
-          <a>A perfect pvp and survival server for you</a>
-        
+          <p>A perfect pvp and survival server for you</p>
         </div>
         <div class="main1_ipcopier_div">
-          <button class="main1_ipcopier" onclick="copyText()" type="button">
+          <button class="main1_ipcopier" id="copy_server_ip" type="button">
             <span class="main1_ipcopier_text1">Server IP</span>
             <br>
             <span class="main1_ipcopier_text2">Click to copy</span>
           </button>
-          <script>
-            function copyText() {
-                navigator.clipboard.writeText
-            ("play.example.com");
-                }
-            $(document).ready(function() {
-            $('.main1_ipcopier').click(function() {
-                var popup = $('<div>', { class: 'main1_popup' })
-                .append($('<h3 class="copy_confirm">').text('Copied IP to clipboard'))
-                $(this).after(popup);
-                setTimeout(function() {
-                popup.remove();
-                }, 1000);
-            });
-            });
-        </script>
         </div>
-        <script>
-          const scrollLinks = document.querySelectorAll('.scroll');
-          scrollLinks.forEach(function(link) {
-            link.addEventListener('click', function(event) {
-              event.preventDefault();
-              const target = document.querySelector(link.getAttribute('href'));
-              const offsetTop = target.offsetTop;
-              window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-              });
-            });
-          });
-        </script>
       </div>
     </div>
+    <script>
+      const mobileNavbarToggle = document.getElementById("mobile_navbar_toggle");
+      const mobileNavbarLinks = document.getElementById("mobile_navbar_links");
+
+      function toggleMobileNavbar() {
+        const isOpen = mobileNavbarLinks.style.display === "flex";
+        mobileNavbarLinks.style.display = isOpen ? "none" : "flex";
+        mobileNavbarToggle.setAttribute("aria-expanded", String(!isOpen));
+      }
+
+      mobileNavbarToggle.addEventListener("click", toggleMobileNavbar);
+      mobileNavbarToggle.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleMobileNavbar();
+        }
+      });
+
+      const copyServerIpButton = document.getElementById("copy_server_ip");
+
+      copyServerIpButton.addEventListener("click", async () => {
+        await navigator.clipboard.writeText("play.example.com");
+
+        const popup = document.createElement("div");
+        popup.className = "main1_popup";
+        popup.innerHTML = '<h3 class="copy_confirm">Copied IP to clipboard</h3>';
+        copyServerIpButton.after(popup);
+
+        setTimeout(() => popup.remove(), 1000);
+      });
+    </script>
   </body>
 </html>
