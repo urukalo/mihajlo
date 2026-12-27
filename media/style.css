@@ -17,13 +17,24 @@ span {
 
 body {
     font-family:'Space Grotesk', sans-serif;
+    position: relative;
+    isolation: isolate;
+    background: var(--background1);
+    color: white;
+    margin:0px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: -10px;
+    z-index: -1;
     background-image: url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=3840&q=90');
     background-repeat: no-repeat;
     background-position: center top;
     background-size: cover;
-    background-attachment: fixed;
-    color: white;
-    margin:0px;
+    filter: blur(8px);
+    transform: scale(1.02);
 }
 
 
