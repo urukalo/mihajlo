@@ -739,7 +739,8 @@ body::before {
     line-height: 1.5;
 }
 
-.shop_paypal_payment {
+.shop_paypal_payment,
+.shop_provider_payment {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -751,21 +752,26 @@ body::before {
     box-shadow: 5px 5px 0 #130e09;
 }
 
-.shop_paypal_payment[hidden] {
+.shop_paypal_payment[hidden],
+.shop_provider_payment[hidden] {
     display: none;
 }
 
 .shop_paypal_payment span,
-.shop_paypal_payment p {
+.shop_paypal_payment p,
+.shop_provider_payment span,
+.shop_provider_payment p {
     color: rgba(255, 255, 255, .72);
 }
 
-.shop_paypal_payment span {
+.shop_paypal_payment span,
+.shop_provider_payment span {
     font-family: 'Press Start 2P', monospace;
     font-size: .65rem;
 }
 
-.shop_paypal_payment strong {
+.shop_paypal_payment strong,
+.shop_provider_payment strong {
     color: #fff4d1;
     font-family: 'Press Start 2P', monospace;
     font-size: clamp(1rem, 3vw, 1.5rem);
@@ -797,40 +803,12 @@ body::before {
     outline-offset: 4px;
 }
 
-.shop_paypal_payment p {
+.shop_paypal_payment p,
+.shop_provider_payment p {
     grid-column: 1 / -1;
     margin: 0;
     font-size: .85rem;
     line-height: 1.5;
-}
-
-.shop_provider_payment {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: .75rem 1rem;
-    margin-top: 2rem;
-    padding: 1.5rem;
-    border: 3px solid #55b84b;
-    background: #292b27;
-    box-shadow: 5px 5px 0 #130e09;
-}
-
-.shop_provider_payment[hidden] {
-    display: none;
-}
-
-.shop_provider_payment span {
-    color: rgba(255, 255, 255, .72);
-    font-family: 'Press Start 2P', monospace;
-    font-size: .65rem;
-}
-
-.shop_provider_payment strong {
-    color: #fff4d1;
-    font-family: 'Press Start 2P', monospace;
-    font-size: clamp(1rem, 3vw, 1.5rem);
-    text-align: right;
 }
 
 .shop_provider_links {
@@ -862,14 +840,6 @@ body::before {
 .shop_provider_links a:focus-visible {
     outline: 4px solid #fff4d1;
     outline-offset: 4px;
-}
-
-.shop_provider_payment p {
-    grid-column: 1 / -1;
-    margin: 0;
-    color: rgba(255, 255, 255, .72);
-    font-size: .85rem;
-    line-height: 1.5;
 }
 
 .shop_ticket {

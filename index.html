@@ -123,7 +123,7 @@
           <button class="shop_login_submit" type="submit">Continue &amp; generate ticket</button>
           <p class="shop_login_safety">This demo never asks for passwords, card numbers, or banking-account numbers.</p>
         </form>
-        <div class="shop_paypal_payment" id="shop_paypal_payment" hidden>
+        <div class="shop_paypal_payment" id="shop_paypal_payment" data-paypal-account="example.me" hidden>
           <span>PayPal total</span>
           <strong id="shop_paypal_total">$0.00</strong>
           <a class="shop_paypal_link" id="shop_paypal_link" href="https://paypal.me/example.me" target="_blank" rel="noopener noreferrer">
@@ -268,26 +268,24 @@
       const shopProviderPayment = document.getElementById("shop_provider_payment");
       const shopProviderTotal = document.getElementById("shop_provider_total");
 
-      function updatePayPalPayment() {
-        const total = selectedItems.reduce(
+      function getSelectedTotal() {
+        return selectedItems.reduce(
           (sum, item) => sum + Number.parseFloat(item.price.replace("$", "")),
           0
         );
-
-        shopPayPalPayment.hidden = selectedItems.length === 0;
-        shopPayPalTotal.textContent = `$${total.toFixed(2)}`;
-        shopPayPalLink.href =
-          `https://paypal.me/example.me/${total.toFixed(2)}`;
       }
 
-      function updateProviderPayment() {
-        const total = selectedItems.reduce(
-          (sum, item) => sum + Number.parseFloat(item.price.replace("$", "")),
-          0
-        );
+      function updatePaymentPanels() {
+        const total = getSelectedTotal();
+        const hasSelectedItems = selectedItems.length > 0;
+        const paypalAccount = shopPayPalPayment.dataset.paypalAccount;
 
-        shopProviderPayment.hidden = selectedItems.length === 0;
+        shopPayPalPayment.hidden = !hasSelectedItems;
+        shopProviderPayment.hidden = !hasSelectedItems;
+        shopPayPalTotal.textContent = `$${total.toFixed(2)}`;
         shopProviderTotal.textContent = `$${total.toFixed(2)}`;
+        shopPayPalLink.href =
+          `https://paypal.me/${encodeURIComponent(paypalAccount)}/${total.toFixed(2)}`;
       }
 
       function generateTicket() {
@@ -339,8 +337,7 @@
           document.getElementById("shop-login-title").scrollIntoView({ behavior: "smooth" });
         });
 
-        button.addEventListener("click", updatePayPalPayment);
-        button.addEventListener("click", updateProviderPayment);
+        button.addEventListener("click", updatePaymentPanels);
       });
     </script>
   </body>
