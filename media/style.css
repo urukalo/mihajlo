@@ -800,7 +800,10 @@ body::before {
 }
 
 .shop_item {
+    appearance: none;
+    box-sizing: border-box;
     width: 100%;
+    margin: 0;
     color: inherit;
     font: inherit;
     text-align: left;
@@ -812,6 +815,7 @@ body::before {
     min-height: 7.5rem;
     padding: 1rem;
     border: 3px solid #24170f;
+    border-radius: 0;
     background:
         linear-gradient(90deg, rgba(255, 255, 255, .035) 50%, transparent 50%) 0 0 / 24px 24px,
         #292b27;
