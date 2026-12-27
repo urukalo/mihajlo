@@ -238,6 +238,7 @@
       const selectedItemInput = document.getElementById("shop_selected_item");
       const selectedItemDisplay = document.getElementById("shop_selected_item_display");
       const shopItemButtons = document.querySelectorAll(".shop_item");
+      const selectedItems = [];
 
       function generateTicket() {
         const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -256,23 +257,35 @@
 
         shopTicketNumber.textContent = generateTicket();
         shopTicket.querySelector("p").textContent =
-          `${selectedItemInput.value} · ${selectedItemInput.dataset.price} · Keep this ticket for your purchase support request.`;
+          `${selectedItems.map(item => `${item.name} · ${item.price}`).join(" | ")} · Keep this ticket for your purchase support request.`;
         shopTicket.hidden = false;
         shopTicket.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
       shopItemButtons.forEach((button) => {
         button.addEventListener("click", () => {
-          shopItemButtons.forEach(item => {
-            item.classList.remove("is-selected");
-            item.setAttribute("aria-pressed", "false");
-          });
-          button.classList.add("is-selected");
-          button.setAttribute("aria-pressed", "true");
-          selectedItemInput.value = button.dataset.item;
-          selectedItemInput.dataset.price = button.dataset.price;
+          const selectedIndex = selectedItems.findIndex(item => item.name === button.dataset.item);
+          const isSelected = selectedIndex !== -1;
+
+          if (isSelected) {
+            selectedItems.splice(selectedIndex, 1);
+            button.classList.remove("is-selected");
+            button.setAttribute("aria-pressed", "false");
+          } else {
+            selectedItems.push({
+              name: button.dataset.item,
+              price: button.dataset.price
+            });
+            button.classList.add("is-selected");
+            button.setAttribute("aria-pressed", "true");
+          }
+
+          selectedItemInput.value = selectedItems.map(item => item.name).join(", ");
+          selectedItemInput.dataset.price = selectedItems.map(item => item.price).join(", ");
           selectedItemDisplay.querySelector("strong").textContent =
-            `${button.dataset.item} · ${button.dataset.price}`;
+            selectedItems.length
+              ? selectedItems.map(item => `${item.name} · ${item.price}`).join(" | ")
+              : "Choose an item below";
           document.getElementById("shop-login-title").scrollIntoView({ behavior: "smooth" });
         });
       });
