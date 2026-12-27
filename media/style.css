@@ -338,6 +338,23 @@ body::before {
     transform: scale(1.05)
 }
 
+.market_description {
+    box-sizing: border-box;
+    width: min(92%, 72rem);
+    min-height: 14rem;
+    margin: 5rem auto 0;
+    padding: 2rem;
+    border: 4px solid #24170f;
+    background: #292b27;
+    color: #fff4d1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    line-height: 1.5;
+    box-shadow:
+        0 8px 0 #130e09,
+        0 14px 2.5rem rgba(0, 0, 0, .55);
+}
+
 .market {
     position: relative;
     isolation: isolate;
@@ -1387,6 +1404,12 @@ body::before {
         margin-top: 3.5rem;
         margin-bottom: 4rem;
     }
+    .market_description {
+        width: calc(100% - 1.5rem);
+        min-height: 10rem;
+        margin-top: 3.5rem;
+        padding: 1.25rem;
+    }
     .market_content {
         min-height: 22rem;
         padding: 2rem 1.25rem;
@@ -1519,6 +1542,13 @@ body::before {
         min-height: 18rem;
         margin-top: 2.5rem;
         margin-bottom: 3.5rem;
+    }
+    .market_description {
+        width: calc(100% - 1rem);
+        min-height: 8rem;
+        margin-top: 3rem;
+        padding: 1rem;
+        font-size: .85rem;
     }
     .market::after {
         inset: .75rem;
