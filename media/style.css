@@ -17,7 +17,11 @@ span {
 
 body {
     font-family:'Space Grotesk', sans-serif;
-    background-color: var(--background1);
+    background-image: url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=3840&q=90');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    background-attachment: fixed;
     color: white;
     margin:0px;
 }
@@ -44,7 +48,7 @@ body {
 .banner {
     display: flex;
     position: fixed;
-    background-color: #ff000099;
+    background-color: transparent;
     width: 100%;
     height: 3rem;
     z-index: 10;
@@ -75,7 +79,7 @@ body {
     right: 0;
     left: 0;
     bottom:0;
-    background-color: #00000022;
+    background-color: transparent;
     backdrop-filter: blur(15px);
     z-index: 5;
     align-items: center;
@@ -127,7 +131,7 @@ body {
 .mobile_navbar {
     display: none;
     overflow: hidden;
-    background-color: #00000033;
+    background-color: transparent;
     backdrop-filter: blur(15px);
     position: fixed;
     width: 100%;
@@ -152,7 +156,7 @@ body {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    background-color: #00000011;
+    background-color: transparent;
 }
 
 .mobile_navbar_link {
@@ -167,7 +171,7 @@ body {
 }
 
 .mobile_navbar .icon {
-    background-color: #00000044;
+    background-color: transparent;
     display: block;
     position: absolute;
     right: 0;
@@ -177,7 +181,7 @@ body {
 
 .mobile_navbar_logo_img_a {
     display: block;
-    background-color: #00000022;
+    background-color: transparent;
 } 
 
 
@@ -193,32 +197,13 @@ body {
 .main1 {
     padding-top: calc(var(--nice-padding) + 2rem);
     display:flex;
-    position: relative;
     width: 100%;
     align-self: center;
     flex-direction: column;
     align-items: center;
     align-content: center;
     justify-content: center;
-    overflow: hidden;
-}
-
-.main1::before {
-    content: "";
-    position: absolute;
-    inset: -20px;
-    background:
-        linear-gradient(rgba(3, 8, 24, .48), rgba(3, 8, 24, .72)),
-        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=3840&q=90')
-        center / cover no-repeat;
-    filter: blur(8px);
-    transform: scale(1.04);
-    z-index: 0;
-}
-
-.main1 > * {
-    position: relative;
-    z-index: 1;
+    background: transparent;
 }
 
 .main1_logo_a {
@@ -312,7 +297,7 @@ body {
     flex-direction: column;
     align-content: center;
     padding-bottom: 1rem;
-    background-color: var(--background2);
+    background-color: transparent;
     width: 100%;
 }
 
@@ -328,7 +313,7 @@ body {
 
 .main2_feature {
     display: flex;
-    background-color: var(--background1);
+    background-color: transparent;
     height: 24rem;
     width: 18rem;
     margin: 1rem;
@@ -338,7 +323,7 @@ body {
 }
 
 .main2_feature:hover {
-    background-color: #00000099;
+    background-color: transparent;
     transform: scale(1.05)
 }
 
@@ -397,7 +382,7 @@ body {
     margin: 2rem;
     display: flex;
     flex-direction: row;
-    background-color: var(--background2);
+    background-color: transparent;
     border-radius: var(--roundness);
     max-width: 48rem;
 }
@@ -449,7 +434,7 @@ body {
 
 
 .main5 {
-    background-color: var(--background2);
+    background-color: transparent;
     min-height: 10rem;
     width:100%;
     display: flex;
@@ -468,7 +453,7 @@ body {
     display: flex;
     max-width: 46rem;
     min-height: 18rem;
-    background-color: var(--background1);
+    background-color: transparent;
     border-radius: var(--roundness);
     margin-top: 1rem;
     margin-right: 1rem;
@@ -547,7 +532,7 @@ body {
 .main5_supporters_div {
     width: 23.5rem;
     min-height: 16rem;
-    background-color: var(--background1);
+    background-color: transparent;
     border-radius: var(--roundness);
     margin: .5rem;
     display: flex;
@@ -600,7 +585,7 @@ body {
 
 
 .main3 {
-    background-color: var(--background1);
+    background-color: transparent;
     min-height: 10rem;
     width:100%;
     display: flex;
@@ -621,7 +606,7 @@ body {
     flex-direction: column;
     width: 20rem;
     height: 8rem;
-    background-color: var(--background2);
+    background-color: transparent;
     border-radius: var(--roundness);
     margin: 1rem;
     padding: 1rem;
@@ -640,7 +625,7 @@ body {
 .main3_join_content_div {
     display: flex;
     flex-direction: row;
-    background-color: var(--background1);
+    background-color: transparent;
     height: 100%;
     border-radius: var(--roundness);
     align-items: center;
@@ -684,7 +669,7 @@ body {
     justify-content: center;
     padding: 16px;
     width:auto;
-    background-color: #000;
+    background-color: transparent;
 }
 
 
