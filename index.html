@@ -83,68 +83,16 @@
             <strong>Choose an item below</strong>
           </div>
 
-          <label for="shop_email">Gmail or account email</label>
-          <input id="shop_email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-
-          <label for="shop_phone">Phone number</label>
-          <input id="shop_phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 0100" required>
-
-          <label for="shop_region">World region</label>
-          <select id="shop_region" name="region" autocomplete="country-name" required>
-            <option value="">Choose a region</option>
-            <option value="africa">Africa</option>
-            <option value="asia">Asia</option>
-            <option value="europe">Europe</option>
-            <option value="north-america">North America</option>
-            <option value="south-america">South America</option>
-            <option value="oceania">Oceania</option>
-          </select>
-
-          <label for="shop_payment">Payment provider</label>
-          <select id="shop_payment" name="payment" required>
-            <option value="">Choose a provider</option>
-            <option value="paypal">PayPal</option>
-            <option value="google-pay">Google Pay</option>
-            <option value="apple-pay">Apple Pay</option>
-            <option value="nlb">NLB</option>
-            <option value="otp">OTP</option>
-            <option value="erste">Erste</option>
-            <option value="banking-app">Banking app</option>
-            <option value="card">Card</option>
-          </select>
-
-          <label for="shop_card_type">Card type</label>
-          <select id="shop_card_type" name="card_type" required>
-            <option value="">Choose a card type</option>
-            <option value="visa">Visa</option>
-            <option value="mastercard">Mastercard</option>
-            <option value="amex">American Express</option>
-            <option value="discover">Discover</option>
-            <option value="other">Other / not applicable</option>
-          </select>
-
-          <button class="shop_login_submit" type="submit">Continue &amp; generate ticket</button>
+          <button class="shop_login_submit" type="submit">Continue &amp; pay with PayPal</button>
           <p class="shop_login_safety">This demo never asks for passwords, card numbers, or banking-account numbers.</p>
         </form>
-        <div class="shop_paypal_payment" id="shop_paypal_payment" data-paypal-account="example.me" hidden>
+        <div class="shop_paypal_payment" id="shop_paypal_payment" hidden>
           <span>PayPal total</span>
           <strong id="shop_paypal_total">$0.00</strong>
-          <a class="shop_paypal_link" id="shop_paypal_link" href="https://paypal.me/example.me" target="_blank" rel="noopener noreferrer">
+          <a class="shop_paypal_link" id="shop_paypal_link" href="#">
             Pay with PayPal
           </a>
-          <p>You will complete payment securely on PayPal.</p>
-        </div>
-        <div class="shop_provider_payment" id="shop_provider_payment" hidden>
-          <span>Other payment providers</span>
-          <strong id="shop_provider_total">$0.00</strong>
-          <div class="shop_provider_links">
-            <a href="https://pay.google.com/" target="_blank" rel="noopener noreferrer">Google Pay</a>
-            <a href="https://www.apple.com/apple-pay/" target="_blank" rel="noopener noreferrer">Apple Pay</a>
-            <a href="https://www.nlbgroup.com/" target="_blank" rel="noopener noreferrer">NLB</a>
-            <a href="https://www.otpbank.hr/" target="_blank" rel="noopener noreferrer">OTP</a>
-            <a href="https://www.erstebank.hr/" target="_blank" rel="noopener noreferrer">Erste</a>
-          </div>
-          <p>Open your provider's official secure payment or banking page. You must enter the merchant account details there.</p>
+          <p id="shop_paypal_status">You will complete payment securely on PayPal.</p>
         </div>
       </section>
       <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
@@ -268,8 +216,7 @@
       const shopPayPalPayment = document.getElementById("shop_paypal_payment");
       const shopPayPalTotal = document.getElementById("shop_paypal_total");
       const shopPayPalLink = document.getElementById("shop_paypal_link");
-      const shopProviderPayment = document.getElementById("shop_provider_payment");
-      const shopProviderTotal = document.getElementById("shop_provider_total");
+      const shopPayPalStatus = document.getElementById("shop_paypal_status");
 
       function getSelectedTotal() {
         return selectedItems.reduce(
@@ -281,36 +228,86 @@
       function updatePaymentPanels() {
         const total = getSelectedTotal();
         const hasSelectedItems = selectedItems.length > 0;
-        const paypalAccount = shopPayPalPayment.dataset.paypalAccount;
 
         shopPayPalPayment.hidden = !hasSelectedItems;
-        shopProviderPayment.hidden = !hasSelectedItems;
         shopPayPalTotal.textContent = `$${total.toFixed(2)}`;
-        shopProviderTotal.textContent = `$${total.toFixed(2)}`;
-        shopPayPalLink.href =
-          `https://paypal.me/${encodeURIComponent(paypalAccount)}/${total.toFixed(2)}`;
       }
 
-      function generateTicket() {
-        const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        const values = new Uint32Array(6);
-        crypto.getRandomValues(values);
-
-        return "#" + Array.from(values, value => characters[value % characters.length]).join("");
+      function showPayPalStatus(message) {
+        shopPayPalStatus.textContent = message;
       }
 
-      shopLoginForm.addEventListener("submit", (event) => {
+      async function fetchJson(url, options) {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "The payment request failed");
+        }
+        return data;
+      }
+
+      async function startPayPalCheckout(event) {
         event.preventDefault();
         if (!selectedItemInput.value) {
           document.getElementById("shop-items-title").scrollIntoView({ behavior: "smooth" });
           return;
         }
+        showPayPalStatus("Opening secure PayPal checkout...");
+        try {
+          const order = await fetchJson("/api/paypal/create-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              items: selectedItems.map(item => item.name)
+            })
+          });
+          window.location.assign(order.approvalUrl);
+        } catch (error) {
+          showPayPalStatus(error.message);
+        }
+      }
 
-        shopTicketNumber.textContent = generateTicket();
-        shopTicket.querySelector("p").textContent =
-          `${selectedItems.map(item => `${item.name} · ${item.price}`).join(" | ")} · Keep this ticket for your purchase support request.`;
-        shopTicket.hidden = false;
-        shopTicket.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      async function verifyAndIssueTicket(orderId) {
+        showPayPalStatus("Capturing and verifying your PayPal payment...");
+
+        try {
+          await fetchJson("/api/paypal/capture-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderId })
+          });
+
+          for (let attempt = 0; attempt < 30; attempt += 1) {
+            const status = await fetchJson(
+              `/api/paypal/order-status/${encodeURIComponent(orderId)}`
+            );
+            if (status.status === "completed") {
+              const ticket = await fetchJson("/api/paypal/issue-ticket", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderId })
+              });
+
+              shopTicketNumber.textContent = ticket.ticket;
+              shopTicket.querySelector("p").textContent =
+                `${ticket.items.join(" | ")} · $${ticket.amount} · Payment verified. Keep this ticket for your purchase support request.`;
+              shopTicket.hidden = false;
+              shopTicket.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              return;
+            }
+            await new Promise(resolve => setTimeout(resolve, 2000));
+          }
+
+          showPayPalStatus("Payment verification is still pending. Contact support.");
+        } catch (error) {
+          showPayPalStatus(error.message);
+        }
+      }
+
+      shopLoginForm.addEventListener("submit", startPayPalCheckout);
+      shopPayPalLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        shopLoginForm.requestSubmit();
       });
 
       shopItemButtons.forEach((button) => {
@@ -342,6 +339,11 @@
 
         button.addEventListener("click", updatePaymentPanels);
       });
+
+      const returnParams = new URLSearchParams(window.location.search);
+      if (returnParams.get("paypal_return") === "true" && returnParams.get("token")) {
+        verifyAndIssueTicket(returnParams.get("token"));
+      }
     </script>
   </body>
 </html>

@@ -670,14 +670,7 @@ body::before {
     line-height: 1.65;
 }
 
-.shop_login_form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-}
-
 .shop_selected_item {
-    grid-column: 1 / -1;
     padding: 1rem;
     border: 3px solid #55b84b;
     background: #292b27;
@@ -702,36 +695,9 @@ body::before {
     line-height: 1.5;
 }
 
-.shop_login_form label {
-    align-self: end;
-    color: #fff4d1;
-    font-family: 'Press Start 2P', monospace;
-    font-size: .65rem;
-    line-height: 1.5;
-}
-
-.shop_login_form input,
-.shop_login_form select {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 3.25rem;
-    padding: .75rem 1rem;
-    border: 3px solid #24170f;
-    border-radius: 0;
-    background: #292b27;
-    color: #fff;
-    font: inherit;
-    box-shadow: 4px 4px 0 #130e09;
-}
-
-.shop_login_form input:focus,
-.shop_login_form select:focus {
-    outline: 3px solid #55b84b;
-    outline-offset: 2px;
-}
-
 .shop_login_submit {
-    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 1.25rem;
     min-height: 3.5rem;
     padding: .85rem 1.25rem;
     border: 3px solid #24170f;
@@ -749,15 +715,13 @@ body::before {
 }
 
 .shop_login_safety {
-    grid-column: 1 / -1;
     margin: 0;
     color: rgba(255, 255, 255, .65);
     font-size: .85rem;
     line-height: 1.5;
 }
 
-.shop_paypal_payment,
-.shop_provider_payment {
+.shop_paypal_payment {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -769,26 +733,21 @@ body::before {
     box-shadow: 5px 5px 0 #130e09;
 }
 
-.shop_paypal_payment[hidden],
-.shop_provider_payment[hidden] {
+.shop_paypal_payment[hidden] {
     display: none;
 }
 
 .shop_paypal_payment span,
-.shop_paypal_payment p,
-.shop_provider_payment span,
-.shop_provider_payment p {
+.shop_paypal_payment p {
     color: rgba(255, 255, 255, .72);
 }
 
-.shop_paypal_payment span,
-.shop_provider_payment span {
+.shop_paypal_payment span {
     font-family: 'Press Start 2P', monospace;
     font-size: .65rem;
 }
 
-.shop_paypal_payment strong,
-.shop_provider_payment strong {
+.shop_paypal_payment strong {
     color: #fff4d1;
     font-family: 'Press Start 2P', monospace;
     font-size: clamp(1rem, 3vw, 1.5rem);
@@ -820,43 +779,11 @@ body::before {
     outline-offset: 4px;
 }
 
-.shop_paypal_payment p,
-.shop_provider_payment p {
+.shop_paypal_payment p {
     grid-column: 1 / -1;
     margin: 0;
     font-size: .85rem;
     line-height: 1.5;
-}
-
-.shop_provider_links {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem;
-}
-
-.shop_provider_links a {
-    display: block;
-    padding: .85rem 1rem;
-    border: 3px solid #24170f;
-    background: #55b84b;
-    color: #fff;
-    font-family: 'Press Start 2P', monospace;
-    font-size: .65rem;
-    line-height: 1.5;
-    text-align: center;
-    text-decoration: none;
-    box-shadow: 4px 4px 0 #130e09;
-}
-
-.shop_provider_links a:hover,
-.shop_provider_links a:focus-visible {
-    background: #63c759;
-}
-
-.shop_provider_links a:focus-visible {
-    outline: 4px solid #fff4d1;
-    outline-offset: 4px;
 }
 
 .shop_ticket {
@@ -1463,16 +1390,6 @@ body::before {
     }
     .shop_login_heading h2 {
         font-size: 1.1rem;
-    }
-    .shop_login_form {
-        grid-template-columns: 1fr;
-    }
-    .shop_login_submit,
-    .shop_login_safety {
-        grid-column: 1;
-    }
-    .shop_selected_item {
-        grid-column: 1;
     }
     .shop_items_heading {
         align-items: flex-start;
