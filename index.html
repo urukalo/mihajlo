@@ -70,35 +70,6 @@
           <span class="market_status">Buy keys and crates</span>
         </div>
       </section>
-      <section class="shop_login" aria-labelledby="shop-login-title">
-        <div class="shop_login_heading">
-          <span class="shop_login_label">Shop access</span>
-          <h2 id="shop-login-title">CHECKOUT</h2>
-          <p>Choose your items, then continue to PayPal. You will enter payment details only on PayPal's secure checkout. After paying,use your code to contact us on Discord to receive your items.</p>
-        </div>
-        <form class="shop_login_form" id="shop_login_form" action="https://www.paypal.com/cgi-bin/webscr" method="post">
-          <input name="cmd" type="hidden" value="_xclick">
-          <input name="business" type="hidden" value="example.me">
-          <input name="currency_code" type="hidden" value="USD">
-          <input name="no_shipping" type="hidden" value="1">
-          <input name="return" type="hidden" value="https://playpepperpvp.urukalo.com/?paypal_success=true">
-          <input name="cancel_return" type="hidden" value="https://playpepperpvp.urukalo.com/?paypal_cancel=true">
-          <input id="shop_selected_item" name="item" type="hidden" required>
-          <input id="shop_paypal_item_name" name="item_name" type="hidden">
-          <input id="shop_paypal_amount" name="amount" type="hidden">
-          <div class="shop_selected_item" id="shop_selected_item_display">
-            <span>Selected item</span>
-            <strong>Choose an item below</strong>
-          </div>
-
-          <button class="shop_login_submit" type="submit">Pay with PayPal</button>
-        </form>
-        <div class="shop_payment_code" id="shop_payment_code" aria-live="polite" hidden>
-          <span>Your payment code</span>
-          <strong id="shop_payment_code_value"></strong>
-          <p id="shop_payment_code_details">Keep this code and send it to us on Discord to receive your items.</p>
-        </div>
-      </section>
       <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
         Contact us
       </a>
@@ -172,6 +143,35 @@
             </button>
           </li>
         </ol>
+      </section>
+      <section class="shop_login" aria-labelledby="shop-login-title">
+        <div class="shop_login_heading">
+          <span class="shop_login_label">Shop access</span>
+          <h2 id="shop-login-title">CHECKOUT</h2>
+          <p>Choose your items, then continue to PayPal. You will enter payment details only on PayPal's secure checkout. After paying,use your code to contact us on Discord to receive your items.</p>
+        </div>
+        <form class="shop_login_form" id="shop_login_form" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+          <input name="cmd" type="hidden" value="_xclick">
+          <input name="business" type="hidden" value="example.me">
+          <input name="currency_code" type="hidden" value="USD">
+          <input name="no_shipping" type="hidden" value="1">
+          <input name="return" type="hidden" value="https://playpepperpvp.urukalo.com/?paypal_success=true">
+          <input name="cancel_return" type="hidden" value="https://playpepperpvp.urukalo.com/?paypal_cancel=true">
+          <input id="shop_selected_item" name="item" type="hidden" required>
+          <input id="shop_paypal_item_name" name="item_name" type="hidden">
+          <input id="shop_paypal_amount" name="amount" type="hidden">
+          <div class="shop_selected_item" id="shop_selected_item_display">
+            <span>Selected item</span>
+            <strong>Choose an item below</strong>
+          </div>
+
+          <button class="shop_login_submit" type="submit">Pay with PayPal</button>
+        </form>
+        <div class="shop_payment_code" id="shop_payment_code" aria-live="polite" hidden>
+          <span>Your payment code</span>
+          <strong id="shop_payment_code_value"></strong>
+          <p id="shop_payment_code_details">Keep this code and send it to us on Discord to receive your items.</p>
+        </div>
       </section>
       <p class="server_fairness_notice">This server is not pay-to-win.</p>
     </div>
