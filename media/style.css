@@ -243,6 +243,22 @@ body::before {
     margin-right: 1rem;
 }
 
+.main1_placeholders {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    margin-top: -4rem;
+    margin-bottom: 3rem;
+}
+
+.main1_placeholder {
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid rgba(255, 255, 255, .6);
+    border-radius: var(--roundness);
+    background: rgba(255, 255, 255, .08);
+}
+
 .main1_actcent {
     font-weight: 800;
     color:var(--accent1);
