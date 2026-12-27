@@ -120,6 +120,14 @@
           <button class="shop_login_submit" type="submit">Continue &amp; generate ticket</button>
           <p class="shop_login_safety">This demo never asks for passwords, card numbers, or banking-account numbers.</p>
         </form>
+        <div class="shop_paypal_payment" id="shop_paypal_payment" hidden>
+          <span>PayPal total</span>
+          <strong id="shop_paypal_total">$0.00</strong>
+          <a class="shop_paypal_link" id="shop_paypal_link" href="https://paypal.me/example.me" target="_blank" rel="noopener noreferrer">
+            Pay with PayPal
+          </a>
+          <p>You will complete payment securely on PayPal.</p>
+        </div>
       </section>
       <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
         Contact us
@@ -239,6 +247,21 @@
       const selectedItemDisplay = document.getElementById("shop_selected_item_display");
       const shopItemButtons = document.querySelectorAll(".shop_item");
       const selectedItems = [];
+      const shopPayPalPayment = document.getElementById("shop_paypal_payment");
+      const shopPayPalTotal = document.getElementById("shop_paypal_total");
+      const shopPayPalLink = document.getElementById("shop_paypal_link");
+
+      function updatePayPalPayment() {
+        const total = selectedItems.reduce(
+          (sum, item) => sum + Number.parseFloat(item.price.replace("$", "")),
+          0
+        );
+
+        shopPayPalPayment.hidden = selectedItems.length === 0;
+        shopPayPalTotal.textContent = `$${total.toFixed(2)}`;
+        shopPayPalLink.href =
+          `https://paypal.me/example.me/${total.toFixed(2)}`;
+      }
 
       function generateTicket() {
         const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -288,6 +311,8 @@
               : "Choose an item below";
           document.getElementById("shop-login-title").scrollIntoView({ behavior: "smooth" });
         });
+
+        button.addEventListener("click", updatePayPalPayment);
       });
     </script>
   </body>
