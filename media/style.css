@@ -309,15 +309,17 @@ body::before {
     isolation: isolate;
     box-sizing: border-box;
     width: min(92%, 72rem);
-    min-height: 28rem;
+    min-height: 34rem;
     margin: 5rem auto 7rem;
     overflow: hidden;
-    border: 1px solid rgba(2, 219, 2, .45);
-    border-radius: calc(var(--roundness) * 2);
-    background: rgba(10, 14, 15, .72);
+    border: 4px solid #24170f;
+    border-radius: 0;
+    background:
+        linear-gradient(rgba(92, 172, 229, .18), rgba(92, 172, 229, .18)),
+        linear-gradient(#75b9e7 0 58%, #8bcf60 58% 62%, #6b4427 62%);
     box-shadow:
-        0 0 0 1px rgba(255, 255, 255, .04) inset,
-        0 0 3rem rgba(2, 219, 2, .16);
+        0 8px 0 #130e09,
+        0 14px 2.5rem rgba(0, 0, 0, .55);
 }
 
 .market::before,
@@ -331,44 +333,149 @@ body::before {
 .market::before {
     inset: 0;
     background:
-        linear-gradient(90deg, transparent 49.8%, rgba(2, 219, 2, .12) 50%, transparent 50.2%),
-        linear-gradient(transparent 49.8%, rgba(2, 219, 2, .12) 50%, transparent 50.2%);
-    background-size: 5rem 5rem;
-    mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+        linear-gradient(90deg, rgba(255,255,255,.05) 50%, transparent 50%) 0 0 / 32px 32px,
+        linear-gradient(rgba(255,255,255,.05) 50%, transparent 50%) 0 0 / 32px 32px;
+    opacity: .55;
 }
 
 .market::after {
-    inset: 1.25rem;
-    border: 1px solid rgba(255, 255, 255, .12);
-    border-radius: var(--roundness);
+    inset: .75rem;
+    border: 4px solid rgba(36, 23, 15, .78);
+    border-radius: 0;
+    box-shadow:
+        0 0 0 4px rgba(232, 190, 100, .35) inset,
+        0 0 0 8px rgba(36, 23, 15, .18) inset;
 }
 
-.market_image {
-    position: absolute;
-    inset: -1.5rem;
-    z-index: -2;
-    background-image:
-        linear-gradient(rgba(3, 10, 11, .38), rgba(3, 10, 11, .72)),
-        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85');
-    background-position: center;
-    background-size: cover;
-    filter: blur(9px) saturate(.85);
-    transform: scale(1.08);
-}
-
-.market_grid {
+.market_scene {
     position: absolute;
     inset: 0;
     z-index: 1;
+    overflow: hidden;
+}
+
+.market_scene::before,
+.market_scene::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    background: #5f3c26;
+}
+
+.market_scene::before {
+    left: 0;
+    width: 38%;
+    height: 25%;
+    clip-path: polygon(0 44%, 24% 44%, 24% 14%, 48% 14%, 48% 0, 72% 0, 72% 32%, 100% 32%, 100% 100%, 0 100%);
+}
+
+.market_scene::after {
+    right: 0;
+    width: 42%;
+    height: 28%;
+    clip-path: polygon(0 24%, 22% 24%, 22% 0, 48% 0, 48% 18%, 70% 18%, 70% 42%, 100% 42%, 100% 100%, 0 100%);
+}
+
+.market_sun {
+    position: absolute;
+    top: 3.5rem;
+    right: 8%;
+    width: 4.5rem;
+    height: 4.5rem;
+    background: #ffe493;
+    box-shadow: 0 0 0 8px rgba(255, 228, 147, .18);
+}
+
+.market_cloud {
+    position: absolute;
+    width: 5.5rem;
+    height: 1.25rem;
+    background: rgba(255, 255, 255, .82);
+    box-shadow:
+        1.25rem -.9rem 0 rgba(255, 255, 255, .82),
+        2.5rem -.25rem 0 rgba(255, 255, 255, .82);
+}
+
+.market_cloud_one {
+    top: 4.5rem;
+    left: 8%;
+}
+
+.market_cloud_two {
+    top: 8rem;
+    left: 28%;
+    transform: scale(.7);
+    opacity: .72;
+}
+
+.market_island {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 72%;
+    height: 11rem;
+    transform: translateX(-50%);
     background:
-        radial-gradient(circle at 50% 50%, transparent 18%, rgba(2, 219, 2, .08) 65%, rgba(2, 219, 2, .22) 100%);
-    pointer-events: none;
+        linear-gradient(#72b64c 0 18%, #5a3824 18% 72%, #393129 72%);
+    border: 4px solid #24170f;
+    box-shadow:
+        0 -8px 0 #8ed05d,
+        0 8px 0 #24170f;
+}
+
+.market_island::before {
+    content: '';
+    position: absolute;
+    inset: 18% 0 0;
+    background:
+        linear-gradient(90deg, rgba(255,255,255,.06) 50%, transparent 50%) 0 0 / 32px 32px,
+        linear-gradient(rgba(255,255,255,.06) 50%, transparent 50%) 0 0 / 32px 32px;
+}
+
+.market_cube {
+    position: absolute;
+    bottom: 7.25rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 4px solid #24170f;
+    background: #55b84b;
+    box-shadow:
+        8px 8px 0 rgba(24, 15, 9, .8),
+        inset -8px -8px 0 rgba(0, 0, 0, .18);
+}
+
+.market_cube::before {
+    content: '';
+    position: absolute;
+    inset: 25%;
+    background: #9edb49;
+    border: 3px solid #24170f;
+}
+
+.market_cube_one {
+    left: 12%;
+    transform: rotate(-4deg);
+}
+
+.market_cube_two {
+    right: 12%;
+    background: #c18a3d;
+    transform: rotate(5deg);
+}
+
+.market_cube_three {
+    left: 50%;
+    bottom: 8.75rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: #45a8e4;
+    transform: translateX(-50%) rotate(45deg);
 }
 
 .market_content {
     position: relative;
     z-index: 2;
-    min-height: 28rem;
+    min-height: 34rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -381,36 +488,43 @@ body::before {
 .market_status {
     font-family: 'Press Start 2P', monospace;
     text-transform: uppercase;
-    letter-spacing: .16em;
+    letter-spacing: .12em;
 }
 
 .market_label {
-    margin-bottom: 2.25rem;
-    color: rgba(255, 255, 255, .72);
+    margin-bottom: 1.75rem;
+    color: #fff4d1;
     font-size: clamp(.55rem, 1.2vw, .75rem);
+    text-shadow: 2px 2px 0 #24170f;
 }
 
 .market_title {
     margin: 0;
-    color: #fff;
+    padding: .65rem .9rem;
+    color: #fff4d1;
     font-family: 'Press Start 2P', monospace;
     font-size: clamp(2.75rem, 10vw, 8.5rem);
     line-height: 1.15;
+    background: #9a643a;
+    border: 4px solid #24170f;
+    box-shadow:
+        8px 8px 0 #24170f,
+        inset 0 0 0 4px #c58a50;
     text-shadow:
-        4px 4px 0 var(--accent2),
-        8px 8px 0 rgba(0, 0, 0, .7),
-        0 0 2.5rem rgba(2, 219, 2, .7);
+        4px 4px 0 #5f3820,
+        8px 8px 0 #24170f;
 }
 
 .market_status {
-    margin-top: 2.25rem;
+    margin-top: 2.5rem;
     padding: .8rem 1.1rem;
-    border: 1px solid rgba(2, 219, 2, .6);
-    border-radius: .35rem;
-    background: rgba(2, 219, 2, .12);
-    color: var(--accent1);
+    border: 4px solid #24170f;
+    border-radius: 0;
+    background: #55b84b;
+    color: #fff;
     font-size: clamp(.55rem, 1.2vw, .75rem);
-    box-shadow: 0 0 1.25rem rgba(2, 219, 2, .18);
+    box-shadow: 6px 6px 0 #24170f;
+    text-shadow: 2px 2px 0 #286126;
 }
 
 .main2 {
@@ -829,14 +943,42 @@ body::before {
         min-height: 22rem;
         padding: 2rem 1.25rem;
     }
+    .market_island {
+        width: 88%;
+        height: 9.5rem;
+    }
+    .market_cube {
+        bottom: 6.25rem;
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+    .market_cube_three {
+        bottom: 7.25rem;
+        width: 1.9rem;
+        height: 1.9rem;
+    }
+    .market_sun {
+        top: 2.5rem;
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+    .market_cloud_one {
+        top: 3.75rem;
+        transform: scale(.7);
+    }
+    .market_cloud_two {
+        display: none;
+    }
     .market_title {
         max-width: 100%;
         font-size: clamp(2.1rem, 12vw, 4.25rem);
         line-height: 1.2;
+        box-shadow:
+            5px 5px 0 #24170f,
+            inset 0 0 0 3px #c58a50;
         text-shadow:
-            3px 3px 0 var(--accent2),
-            6px 6px 0 rgba(0, 0, 0, .7),
-            0 0 2rem rgba(2, 219, 2, .65);
+            3px 3px 0 #5f3820,
+            6px 6px 0 #24170f;
     }
     .main5_admins_img {
         align-self: center;
@@ -884,6 +1026,34 @@ body::before {
     .market_content {
         min-height: 18rem;
         padding: 1.25rem;
+    }
+    .market_island {
+        height: 7.5rem;
+    }
+    .market_cube {
+        bottom: 5.25rem;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-width: 3px;
+        box-shadow:
+            5px 5px 0 rgba(24, 15, 9, .8),
+            inset -6px -6px 0 rgba(0, 0, 0, .18);
+    }
+    .market_cube_three {
+        bottom: 6.25rem;
+        width: 1.65rem;
+        height: 1.65rem;
+    }
+    .market_sun {
+        top: 2rem;
+        right: 5%;
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+    .market_cloud_one {
+        top: 3.25rem;
+        left: 4%;
+        transform: scale(.55);
     }
     .market_label {
         margin-bottom: 1.75rem;
