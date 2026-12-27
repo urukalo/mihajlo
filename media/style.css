@@ -304,6 +304,114 @@ body::before {
     transform: scale(1.05)
 }
 
+.market {
+    position: relative;
+    isolation: isolate;
+    width: min(92%, 72rem);
+    min-height: 28rem;
+    margin: 5rem auto 7rem;
+    overflow: hidden;
+    border: 1px solid rgba(2, 219, 2, .45);
+    border-radius: calc(var(--roundness) * 2);
+    background: rgba(10, 14, 15, .72);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, .04) inset,
+        0 0 3rem rgba(2, 219, 2, .16);
+}
+
+.market::before,
+.market::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.market::before {
+    inset: 0;
+    background:
+        linear-gradient(90deg, transparent 49.8%, rgba(2, 219, 2, .12) 50%, transparent 50.2%),
+        linear-gradient(transparent 49.8%, rgba(2, 219, 2, .12) 50%, transparent 50.2%);
+    background-size: 5rem 5rem;
+    mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+}
+
+.market::after {
+    inset: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: var(--roundness);
+}
+
+.market_image {
+    position: absolute;
+    inset: -1.5rem;
+    z-index: -2;
+    background-image:
+        linear-gradient(rgba(3, 10, 11, .38), rgba(3, 10, 11, .72)),
+        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85');
+    background-position: center;
+    background-size: cover;
+    filter: blur(9px) saturate(.85);
+    transform: scale(1.08);
+}
+
+.market_grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        radial-gradient(circle at 50% 50%, transparent 18%, rgba(2, 219, 2, .08) 65%, rgba(2, 219, 2, .22) 100%);
+    pointer-events: none;
+}
+
+.market_content {
+    position: relative;
+    z-index: 2;
+    min-height: 28rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    text-align: center;
+}
+
+.market_label,
+.market_status {
+    font-family: 'Press Start 2P', monospace;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+}
+
+.market_label {
+    margin-bottom: 2.25rem;
+    color: rgba(255, 255, 255, .72);
+    font-size: clamp(.55rem, 1.2vw, .75rem);
+}
+
+.market_title {
+    margin: 0;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(2.75rem, 10vw, 8.5rem);
+    line-height: 1.15;
+    text-shadow:
+        4px 4px 0 var(--accent2),
+        8px 8px 0 rgba(0, 0, 0, .7),
+        0 0 2.5rem rgba(2, 219, 2, .7);
+}
+
+.market_status {
+    margin-top: 2.25rem;
+    padding: .8rem 1.1rem;
+    border: 1px solid rgba(2, 219, 2, .6);
+    border-radius: .35rem;
+    background: rgba(2, 219, 2, .12);
+    color: var(--accent1);
+    font-size: clamp(.55rem, 1.2vw, .75rem);
+    box-shadow: 0 0 1.25rem rgba(2, 219, 2, .18);
+}
+
 .main2 {
     display: flex;
     justify-content: center;
@@ -709,6 +817,23 @@ body::before {
     }
     .main1_ipcopier {
         display: none;
+    }
+    .market {
+        width: calc(100% - 2rem);
+        min-height: 22rem;
+        margin-top: 3.5rem;
+        margin-bottom: 4rem;
+    }
+    .market_content {
+        min-height: 22rem;
+        padding: 2rem 1.25rem;
+    }
+    .market_title {
+        font-size: clamp(2.25rem, 13vw, 4.25rem);
+        text-shadow:
+            3px 3px 0 var(--accent2),
+            6px 6px 0 rgba(0, 0, 0, .7),
+            0 0 2rem rgba(2, 219, 2, .65);
     }
     .main5_admins_img {
         align-self: center;
