@@ -46,8 +46,6 @@ const paypalApiBase = process.env.PAYPAL_API_BASE || "https://api-m.sandbox.payp
 const paypalClientId = process.env.PAYPAL_CLIENT_ID;
 const paypalClientSecret = process.env.PAYPAL_CLIENT_SECRET;
 const paypalWebhookId = process.env.PAYPAL_WEBHOOK_ID;
-const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
-const stripeApiBase = process.env.STRIPE_API_BASE || "https://api.stripe.com/v1";
 
 async function loadOrders() {
   await fsp.mkdir(dataDirectory, { recursive: true });
@@ -110,13 +108,6 @@ function paypalCredentialError() {
   return null;
 }
 
-function stripeCredentialError() {
-  if (!stripeSecretKey) {
-    return "Stripe credentials are not configured";
-  }
-  return null;
-}
-
 function paypalWebhookError() {
   const credentialError = paypalCredentialError();
   if (credentialError) {
@@ -172,31 +163,6 @@ async function paypalRequest(endpoint, options = {}) {
   return data;
 }
 
-async function stripeRequest(endpoint, options = {}) {
-  const response = await fetch(`${stripeApiBase}${endpoint}`, {
-    method: options.method || "POST",
-    headers: {
-      Authorization: `Basic ${Buffer.from(`${stripeSecretKey}:`).toString("base64")}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-      ...options.headers
-    },
-    body: options.body
-  });
-
-  const text = await response.text();
-  let data;
-  try {
-    data = text ? JSON.parse(text) : {};
-  } catch (error) {
-    throw new Error("Stripe returned an invalid response");
-  }
-
-  if (!response.ok) {
-    throw new Error(data.error?.message || `Stripe request failed (${response.status})`);
-  }
-  return data;
-}
-
 function validateItems(items) {
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error("At least one item is required");
@@ -212,113 +178,6 @@ function validateItems(items) {
 
 function calculateTotal(items) {
   return items.reduce((sum, item) => sum + catalog[item], 0).toFixed(2);
-}
-
-async function createStripeCheckoutSession(request, response) {
-  const configurationError = stripeCredentialError();
-  if (configurationError) {
-    sendJson(response, 503, { error: configurationError });
-    return;
-  }
-
-  let body;
-  try {
-    body = await readJsonBody(request);
-  } catch (error) {
-    sendJson(response, 400, { error: "Invalid JSON body" });
-    return;
-  }
-
-  let items;
-  try {
-    items = validateItems(body.items);
-  } catch (error) {
-    sendJson(response, 400, { error: error.message });
-    return;
-  }
-
-  const amount = calculateTotal(items);
-  const params = new URLSearchParams({
-    mode: "payment",
-    success_url: `${appUrl}/?checkout_success=true&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${appUrl}/?checkout_cancel=true`,
-    "metadata[items]": JSON.stringify(items)
-  });
-  params.append("allowed_payment_method_types[0]", "card");
-  params.append("allowed_payment_method_types[1]", "paypal");
-
-  items.forEach((item, index) => {
-    params.append(`line_items[${index}][price_data][currency]`, "usd");
-    params.append(`line_items[${index}][price_data][unit_amount]`, String(Math.round(catalog[item] * 100)));
-    params.append(`line_items[${index}][price_data][product_data][name]`, item);
-    params.append(`line_items[${index}][quantity]`, "1");
-  });
-
-  let session;
-  try {
-    session = await stripeRequest("/checkout/sessions", {
-      body: params.toString()
-    });
-  } catch (error) {
-    sendJson(response, 502, { error: "Could not create the secure checkout" });
-    return;
-  }
-
-  if (!session.url) {
-    sendJson(response, 502, { error: "Stripe checkout URL was not returned" });
-    return;
-  }
-
-  orders[session.id] = {
-    items,
-    amount,
-    status: "pending",
-    ticket: null
-  };
-  await saveOrders();
-
-  sendJson(response, 201, { checkoutUrl: session.url });
-}
-
-async function verifyStripeCheckoutSession(response, sessionId) {
-  const order = orders[sessionId];
-  if (!order) {
-    sendJson(response, 404, { error: "Checkout session was not found" });
-    return;
-  }
-
-  if (order.status !== "completed") {
-    let session;
-    try {
-      session = await stripeRequest(`/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-        method: "GET"
-      });
-    } catch (error) {
-      sendJson(response, 502, { error: "Could not verify the payment" });
-      return;
-    }
-
-    if (session.payment_status !== "paid") {
-      sendJson(response, 409, { error: "Payment has not been completed" });
-      return;
-    }
-
-    order.status = "completed";
-    await saveOrders();
-  }
-
-  if (!order.ticket) {
-    const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    const values = crypto.randomBytes(6);
-    order.ticket = "#" + Array.from(values, value => characters[value % characters.length]).join("");
-    await saveOrders();
-  }
-
-  sendJson(response, 200, {
-    ticket: order.ticket,
-    items: order.items,
-    amount: order.amount
-  });
 }
 
 async function createPayPalOrder(request, response) {
@@ -582,15 +441,6 @@ async function serveStaticFile(request, response, url) {
 async function requestHandler(request, response) {
   const url = new URL(request.url, appUrl);
 
-  if (request.method === "POST" && url.pathname === "/api/stripe/create-checkout-session") {
-    await createStripeCheckoutSession(request, response);
-    return;
-  }
-  if (request.method === "GET" && url.pathname.startsWith("/api/stripe/checkout-session/")) {
-    const sessionId = decodeURIComponent(url.pathname.split("/").pop());
-    await verifyStripeCheckoutSession(response, sessionId);
-    return;
-  }
   if (request.method === "POST" && url.pathname === "/api/paypal/create-order") {
     await createPayPalOrder(request, response);
     return;

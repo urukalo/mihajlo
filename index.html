@@ -1,4 +1,4 @@
-STRIPE_SECRET_KEY=STRIPE_SECRET_KEY=<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
@@ -74,26 +74,26 @@ STRIPE_SECRET_KEY=STRIPE_SECRET_KEY=<!DOCTYPE html>
         <div class="shop_login_heading">
           <span class="shop_login_label">Shop access</span>
           <h2 id="shop-login-title">LOGIN &amp; CHECKOUT</h2>
-          <p>Use an email for your receipt and choose a payment provider. You will enter payment details only on that provider's secure checkout. Take your ticket to our discord server after paying and use it to receive your items.</p>
+          <p>Choose your items, then continue to PayPal. You will enter payment details only on PayPal's secure checkout. After paying, contact us on Discord to receive your items.</p>
         </div>
-        <form class="shop_login_form" id="shop_login_form">
+        <form class="shop_login_form" id="shop_login_form" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+          <input name="cmd" type="hidden" value="_xclick">
+          <input name="business" type="hidden" value="lukatroskok122@gmail.com">
+          <input name="currency_code" type="hidden" value="USD">
+          <input name="no_shipping" type="hidden" value="1">
+          <input name="return" type="hidden" value="https://playpepperpvp.urukalo.com/?paypal_success=true">
+          <input name="cancel_return" type="hidden" value="https://playpepperpvp.urukalo.com/?paypal_cancel=true">
           <input id="shop_selected_item" name="item" type="hidden" required>
+          <input id="shop_paypal_item_name" name="item_name" type="hidden">
+          <input id="shop_paypal_amount" name="amount" type="hidden">
           <div class="shop_selected_item" id="shop_selected_item_display">
             <span>Selected item</span>
             <strong>Choose an item below</strong>
           </div>
 
-          <button class="shop_login_submit" type="submit">Continue to secure checkout</button>
-          <p class="shop_login_safety">This demo never asks for passwords, card numbers, or banking-account numbers.</p>
+          <button class="shop_login_submit" type="submit">Pay with PayPal</button>
+          <p class="shop_login_safety">PayPal handles your payment details. You will be redirected to PayPal to complete payment.</p>
         </form>
-        <div class="shop_checkout_payment" id="shop_checkout_payment" hidden>
-          <span>Checkout total</span>
-          <strong id="shop_checkout_total">$0.00</strong>
-          <a class="shop_checkout_link" id="shop_checkout_link" href="#">
-            Pay with Google Pay, Apple Pay or PayPal
-          </a>
-          <p id="shop_checkout_status">You will complete payment securely with Stripe.</p>
-        </div>
       </section>
       <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
         Contact us
@@ -169,11 +169,6 @@ STRIPE_SECRET_KEY=STRIPE_SECRET_KEY=<!DOCTYPE html>
           </li>
         </ol>
       </section>
-      <div class="shop_ticket" id="shop_ticket" aria-live="polite" hidden>
-        <span>Your shop ticket</span>
-        <strong id="shop_ticket_number"></strong>
-        <p>Keep this ticket for your purchase support request.</p>
-      </div>
     </div>
     <script>
       const mobileNavbarToggle = document.getElementById("mobile_navbar_toggle");
@@ -207,16 +202,12 @@ STRIPE_SECRET_KEY=STRIPE_SECRET_KEY=<!DOCTYPE html>
       });
 
       const shopLoginForm = document.getElementById("shop_login_form");
-      const shopTicket = document.getElementById("shop_ticket");
-      const shopTicketNumber = document.getElementById("shop_ticket_number");
       const selectedItemInput = document.getElementById("shop_selected_item");
       const selectedItemDisplay = document.getElementById("shop_selected_item_display");
       const shopItemButtons = document.querySelectorAll(".shop_item");
       const selectedItems = [];
-      const shopCheckoutPayment = document.getElementById("shop_checkout_payment");
-      const shopCheckoutTotal = document.getElementById("shop_checkout_total");
-      const shopCheckoutLink = document.getElementById("shop_checkout_link");
-      const shopCheckoutStatus = document.getElementById("shop_checkout_status");
+      const shopPayPalItemName = document.getElementById("shop_paypal_item_name");
+      const shopPayPalAmount = document.getElementById("shop_paypal_amount");
 
       function getSelectedTotal() {
         return selectedItems.reduce(
@@ -225,75 +216,19 @@ STRIPE_SECRET_KEY=STRIPE_SECRET_KEY=<!DOCTYPE html>
         );
       }
 
-      function updatePaymentPanels() {
+      function updatePaymentDetails() {
         const total = getSelectedTotal();
-        const hasSelectedItems = selectedItems.length > 0;
-
-        shopCheckoutPayment.hidden = !hasSelectedItems;
-        shopCheckoutTotal.textContent = `$${total.toFixed(2)}`;
+        shopPayPalItemName.value = selectedItems.map(item => item.name).join(", ");
+        shopPayPalAmount.value = total.toFixed(2);
       }
 
-      function showCheckoutStatus(message) {
-        shopCheckoutStatus.textContent = message;
-      }
-
-      async function fetchJson(url, options) {
-        const response = await fetch(url, options);
-        const text = await response.text();
-        let data;
-        try {
-          data = JSON.parse(text);
-        } catch (error) {
-          throw new Error("The server returned an invalid response");
-        }
-        if (!response.ok) {
-          throw new Error(data.error || "The payment request failed");
-        }
-        return data;
-      }
-
-      async function startCheckout(event) {
-        event.preventDefault();
+      shopLoginForm.addEventListener("submit", (event) => {
         if (!selectedItemInput.value) {
+          event.preventDefault();
           document.getElementById("shop-items-title").scrollIntoView({ behavior: "smooth" });
           return;
         }
-        showCheckoutStatus("Opening secure checkout...");
-        try {
-          const checkout = await fetchJson("/api/stripe/create-checkout-session", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              items: selectedItems.map(item => item.name)
-            })
-          });
-          window.location.assign(checkout.checkoutUrl);
-        } catch (error) {
-          showCheckoutStatus(error.message);
-        }
-      }
-
-      async function verifyAndIssueTicket(sessionId) {
-        showCheckoutStatus("Verifying your payment...");
-
-        try {
-          const ticket = await fetchJson(
-            `/api/stripe/checkout-session/${encodeURIComponent(sessionId)}`
-          );
-          shopTicketNumber.textContent = ticket.ticket;
-          shopTicket.querySelector("p").textContent =
-            `${ticket.items.join(" | ")} · $${ticket.amount} · Payment verified. Keep this ticket for your purchase support request.`;
-          shopTicket.hidden = false;
-          shopTicket.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } catch (error) {
-          showCheckoutStatus(error.message);
-        }
-      }
-
-      shopLoginForm.addEventListener("submit", startCheckout);
-      shopCheckoutLink.addEventListener("click", (event) => {
-        event.preventDefault();
-        shopLoginForm.requestSubmit();
+        updatePaymentDetails();
       });
 
       shopItemButtons.forEach((button) => {
@@ -323,15 +258,8 @@ STRIPE_SECRET_KEY=STRIPE_SECRET_KEY=<!DOCTYPE html>
           document.getElementById("shop-login-title").scrollIntoView({ behavior: "smooth" });
         });
 
-        button.addEventListener("click", updatePaymentPanels);
+        button.addEventListener("click", updatePaymentDetails);
       });
-
-      const returnParams = new URLSearchParams(window.location.search);
-      if (returnParams.get("checkout_success") === "true" && returnParams.get("session_id")) {
-        verifyAndIssueTicket(returnParams.get("session_id"));
-      } else if (returnParams.get("checkout_cancel") === "true") {
-        showCheckoutStatus("Checkout canceled. You can try again.");
-      }
     </script>
   </body>
 </html>
