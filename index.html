@@ -73,12 +73,12 @@
       <section class="shop_login" aria-labelledby="shop-login-title">
         <div class="shop_login_heading">
           <span class="shop_login_label">Shop access</span>
-          <h2 id="shop-login-title">LOGIN &amp; CHECKOUT</h2>
-          <p>Choose your items, then continue to PayPal. You will enter payment details only on PayPal's secure checkout. After paying, contact us on Discord to receive your items.</p>
+          <h2 id="shop-login-title">CHECKOUT</h2>
+          <p>Choose your items, then continue to PayPal. You will enter payment details only on PayPal's secure checkout. After paying,use your code to contact us on Discord to receive your items.</p>
         </div>
         <form class="shop_login_form" id="shop_login_form" action="https://www.paypal.com/cgi-bin/webscr" method="post">
           <input name="cmd" type="hidden" value="_xclick">
-          <input name="business" type="hidden" value="lukatroskok122@gmail.com">
+          <input name="business" type="hidden" value="example.me">
           <input name="currency_code" type="hidden" value="USD">
           <input name="no_shipping" type="hidden" value="1">
           <input name="return" type="hidden" value="https://playpepperpvp.urukalo.com/?paypal_success=true">
@@ -94,6 +94,11 @@
           <button class="shop_login_submit" type="submit">Pay with PayPal</button>
           <p class="shop_login_safety">PayPal handles your payment details. You will be redirected to PayPal to complete payment.</p>
         </form>
+        <div class="shop_payment_code" id="shop_payment_code" aria-live="polite" hidden>
+          <span>Your payment code</span>
+          <strong id="shop_payment_code_value"></strong>
+          <p id="shop_payment_code_details">Keep this code and send it to us on Discord to receive your items.</p>
+        </div>
       </section>
       <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
         Contact us
@@ -208,6 +213,9 @@
       const selectedItems = [];
       const shopPayPalItemName = document.getElementById("shop_paypal_item_name");
       const shopPayPalAmount = document.getElementById("shop_paypal_amount");
+      const shopPaymentCode = document.getElementById("shop_payment_code");
+      const shopPaymentCodeValue = document.getElementById("shop_payment_code_value");
+      const shopPaymentCodeDetails = document.getElementById("shop_payment_code_details");
 
       function getSelectedTotal() {
         return selectedItems.reduce(
@@ -222,6 +230,24 @@
         shopPayPalAmount.value = total.toFixed(2);
       }
 
+      function createPaymentCode() {
+        const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const values = new Uint8Array(8);
+        crypto.getRandomValues(values);
+        return Array.from(values, value => characters[value % characters.length]).join("");
+      }
+
+      function showPaymentCode() {
+        const purchase = JSON.parse(localStorage.getItem("pepperPvpPurchase") || "{}");
+        const code = localStorage.getItem("pepperPvpPaymentCode") || createPaymentCode();
+        localStorage.setItem("pepperPvpPaymentCode", code);
+        shopPaymentCodeValue.textContent = code;
+        shopPaymentCodeDetails.textContent =
+          `${purchase.items || "Your items"} · $${purchase.amount || "0.00"} · Keep this code and send it to us on Discord to receive your items.`;
+        shopPaymentCode.hidden = false;
+        shopPaymentCode.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
       shopLoginForm.addEventListener("submit", (event) => {
         if (!selectedItemInput.value) {
           event.preventDefault();
@@ -229,6 +255,10 @@
           return;
         }
         updatePaymentDetails();
+        localStorage.setItem("pepperPvpPurchase", JSON.stringify({
+          items: shopPayPalItemName.value,
+          amount: shopPayPalAmount.value
+        }));
       });
 
       shopItemButtons.forEach((button) => {
@@ -260,6 +290,11 @@
 
         button.addEventListener("click", updatePaymentDetails);
       });
+
+      const returnParams = new URLSearchParams(window.location.search);
+      if (returnParams.get("paypal_success") === "true") {
+        showPaymentCode();
+      }
     </script>
   </body>
 </html>

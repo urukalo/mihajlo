@@ -721,6 +721,35 @@ body::before {
     line-height: 1.5;
 }
 
+.shop_payment_code {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 3px solid #55b84b;
+    background: #292b27;
+    text-align: center;
+    box-shadow: 5px 5px 0 #130e09;
+}
+
+.shop_payment_code[hidden] {
+    display: none;
+}
+
+.shop_payment_code span,
+.shop_payment_code p {
+    display: block;
+    margin: 0;
+    color: rgba(255, 255, 255, .72);
+}
+
+.shop_payment_code strong {
+    display: block;
+    margin: .75rem 0;
+    color: #fff4d1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(1.5rem, 5vw, 2.75rem);
+    letter-spacing: .12em;
+}
+
 .shop_items_heading {
     display: flex;
     align-items: center;
