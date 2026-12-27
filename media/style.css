@@ -527,6 +527,103 @@ body::before {
     text-shadow: 2px 2px 0 #286126;
 }
 
+.shop_items {
+    box-sizing: border-box;
+    width: min(92%, 72rem);
+    margin: 0 auto 7rem;
+    padding: 2.5rem;
+    border: 4px solid #24170f;
+    background: rgba(21, 25, 23, .92);
+    box-shadow:
+        8px 8px 0 #130e09,
+        0 0 2.5rem rgba(0, 0, 0, .35);
+}
+
+.shop_items_heading {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+}
+
+.shop_items_label {
+    padding: .55rem .7rem;
+    border: 3px solid #24170f;
+    background: #55b84b;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: .55rem;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 #130e09;
+}
+
+.shop_items_heading h2 {
+    margin: 0;
+    color: #fff4d1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(1.35rem, 3vw, 2.25rem);
+    text-shadow: 3px 3px 0 #24170f;
+}
+
+.shop_items_list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.shop_item {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: stretch;
+    gap: 1.25rem;
+    min-height: 7.5rem;
+    padding: 1rem;
+    border: 3px solid #24170f;
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 50%, transparent 50%) 0 0 / 24px 24px,
+        #292b27;
+    box-shadow: 5px 5px 0 #130e09;
+}
+
+.shop_item_placeholder {
+    display: block;
+    min-height: 7.5rem;
+    border: 3px solid #24170f;
+    background:
+        linear-gradient(135deg, transparent 45%, rgba(255, 255, 255, .12) 45%, rgba(255, 255, 255, .12) 55%, transparent 55%),
+        #9a643a;
+    box-shadow:
+        inset 0 0 0 4px #c58a50,
+        4px 4px 0 #130e09;
+}
+
+.shop_item_text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: .75rem 1rem;
+    border-left: 3px solid #55b84b;
+}
+
+.shop_item_text h3 {
+    margin: 0 0 .75rem;
+    color: #fff4d1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(.75rem, 1.5vw, 1.1rem);
+    line-height: 1.5;
+    text-shadow: 2px 2px 0 #24170f;
+}
+
+.shop_item_text p {
+    margin: 0;
+    color: rgba(255, 255, 255, .72);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
 .main2 {
     display: flex;
     justify-content: center;
@@ -980,6 +1077,35 @@ body::before {
             3px 3px 0 #5f3820,
             6px 6px 0 #24170f;
     }
+    .shop_items {
+        width: calc(100% - 1.5rem);
+        margin-bottom: 4rem;
+        padding: 1.25rem;
+    }
+    .shop_items_heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .85rem;
+        margin-bottom: 1.5rem;
+    }
+    .shop_item {
+        grid-template-columns: 5.5rem 1fr;
+        gap: .85rem;
+        min-height: 5.5rem;
+        padding: .75rem;
+    }
+    .shop_item_placeholder {
+        min-height: 5.5rem;
+    }
+    .shop_item_text {
+        padding: .5rem .75rem;
+    }
+    .shop_item_text h3 {
+        font-size: clamp(.65rem, 3vw, .85rem);
+    }
+    .shop_item_text p {
+        font-size: .9rem;
+    }
     .main5_admins_img {
         align-self: center;
         padding-top: 1rem;
@@ -1068,6 +1194,31 @@ body::before {
         padding: .65rem .75rem;
         font-size: .5rem;
         letter-spacing: .1em;
+    }
+    .shop_items {
+        width: calc(100% - 1rem);
+        padding: .85rem;
+    }
+    .shop_items_heading h2 {
+        font-size: 1.1rem;
+    }
+    .shop_item {
+        grid-template-columns: 4.25rem 1fr;
+        gap: .65rem;
+        padding: .55rem;
+    }
+    .shop_item_placeholder {
+        min-height: 4.25rem;
+    }
+    .shop_item_text {
+        padding: .35rem .5rem;
+    }
+    .shop_item_text h3 {
+        margin-bottom: .45rem;
+        font-size: .6rem;
+    }
+    .shop_item_text p {
+        font-size: .75rem;
     }
     .main3_join_categories {
         font-size:1rem;
