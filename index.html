@@ -74,6 +74,12 @@
           <p>Use an email for your receipt and choose a payment provider. You will enter payment details only on that provider's secure checkout.</p>
         </div>
         <form class="shop_login_form" id="shop_login_form">
+          <input id="shop_selected_item" name="item" type="hidden" required>
+          <div class="shop_selected_item" id="shop_selected_item_display">
+            <span>Selected item</span>
+            <strong>Choose an item below</strong>
+          </div>
+
           <label for="shop_email">Gmail or account email</label>
           <input id="shop_email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 
@@ -114,11 +120,6 @@
           <button class="shop_login_submit" type="submit">Continue &amp; generate ticket</button>
           <p class="shop_login_safety">This demo never asks for passwords, card numbers, or banking-account numbers.</p>
         </form>
-        <div class="shop_ticket" id="shop_ticket" aria-live="polite" hidden>
-          <span>Your shop ticket</span>
-          <strong id="shop_ticket_number"></strong>
-          <p>Keep this ticket for your purchase support request.</p>
-        </div>
       </section>
       <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
         Contact us
@@ -129,57 +130,76 @@
           <h2 id="shop-items-title">SHOP ITEMS</h2>
         </div>
         <ol class="shop_items_list">
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/common-key.svg" alt="Common key">
-            <div class="shop_item_text">
-              <h3>Common key</h3>
-              <p>$ 1.99</p>
-            </div>
+          <li>
+            <button class="shop_item" type="button" data-item="Common key" data-price="$1.99" aria-pressed="false">
+              <img class="shop_item_image" src="media/shop/common-key.svg" alt="">
+              <span class="shop_item_text">
+                <strong>Common key</strong>
+                <span>$ 1.99</span>
+              </span>
+            </button>
           </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/epic-key.svg" alt="Epic key">
-            <div class="shop_item_text">
-              <h3>Epic key</h3>
-              <p>$ 3.99</p>
-            </div>
+          <li>
+            <button class="shop_item" type="button" data-item="Epic key" data-price="$3.99" aria-pressed="false">
+              <img class="shop_item_image" src="media/shop/epic-key.svg" alt="">
+              <span class="shop_item_text">
+                <strong>Epic key</strong>
+                <span>$ 3.99</span>
+              </span>
+            </button>
           </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/legendary-key.svg" alt="Legendary key">
-            <div class="shop_item_text">
-              <h3>Legendary key</h3>
-              <p>$ 5.99</p>
-            </div>
+          <li>
+            <button class="shop_item" type="button" data-item="Legendary key" data-price="$5.99" aria-pressed="false">
+              <img class="shop_item_image" src="media/shop/legendary-key.svg" alt="">
+              <span class="shop_item_text">
+                <strong>Legendary key</strong>
+                <span>$ 5.99</span>
+              </span>
+            </button>
           </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/common-crate.svg" alt="Common crate">
-            <div class="shop_item_text">
-              <h3>Common crate</h3>
-              <p>$ 2.50</p>
-            </div>
+          <li>
+            <button class="shop_item" type="button" data-item="Common crate" data-price="$2.50" aria-pressed="false">
+              <img class="shop_item_image" src="media/shop/common-crate.svg" alt="">
+              <span class="shop_item_text">
+                <strong>Common crate</strong>
+                <span>$ 2.50</span>
+              </span>
+            </button>
           </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/epic-crate.svg" alt="Epic crate">
-            <div class="shop_item_text">
-              <h3>Epic crate</h3>
-              <p>$ 4.99</p>
-            </div>
+          <li>
+            <button class="shop_item" type="button" data-item="Epic crate" data-price="$4.99" aria-pressed="false">
+              <img class="shop_item_image" src="media/shop/epic-crate.svg" alt="">
+              <span class="shop_item_text">
+                <strong>Epic crate</strong>
+                <span>$ 4.99</span>
+              </span>
+            </button>
           </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/legendary-crate.svg" alt="Legendary crate">
-            <div class="shop_item_text">
-              <h3>Legendary crate</h3>
-              <p>$ 7.99</p>
-            </div>
+          <li>
+            <button class="shop_item" type="button" data-item="Legendary crate" data-price="$7.99" aria-pressed="false">
+              <img class="shop_item_image" src="media/shop/legendary-crate.svg" alt="">
+              <span class="shop_item_text">
+                <strong>Legendary crate</strong>
+                <span>$ 7.99</span>
+              </span>
+            </button>
           </li>
-          <li class="shop_item">
-            <img class="shop_item_image" src="media/shop/op-pass.svg" alt="OP Pass">
-            <div class="shop_item_text">
-              <h3>OP Pass</h3>
-              <p>$ 15.50</p>
-            </div>
+          <li>
+            <button class="shop_item" type="button" data-item="OP Pass" data-price="$15.50" aria-pressed="false">
+              <img class="shop_item_image" src="media/shop/op-pass.svg" alt="">
+              <span class="shop_item_text">
+                <strong>OP Pass</strong>
+                <span>$ 15.50</span>
+              </span>
+            </button>
           </li>
         </ol>
       </section>
+      <div class="shop_ticket" id="shop_ticket" aria-live="polite" hidden>
+        <span>Your shop ticket</span>
+        <strong id="shop_ticket_number"></strong>
+        <p>Keep this ticket for your purchase support request.</p>
+      </div>
     </div>
     <script>
       const mobileNavbarToggle = document.getElementById("mobile_navbar_toggle");
@@ -215,6 +235,9 @@
       const shopLoginForm = document.getElementById("shop_login_form");
       const shopTicket = document.getElementById("shop_ticket");
       const shopTicketNumber = document.getElementById("shop_ticket_number");
+      const selectedItemInput = document.getElementById("shop_selected_item");
+      const selectedItemDisplay = document.getElementById("shop_selected_item_display");
+      const shopItemButtons = document.querySelectorAll(".shop_item");
 
       function generateTicket() {
         const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -226,9 +249,32 @@
 
       shopLoginForm.addEventListener("submit", (event) => {
         event.preventDefault();
+        if (!selectedItemInput.value) {
+          document.getElementById("shop-items-title").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+
         shopTicketNumber.textContent = generateTicket();
+        shopTicket.querySelector("p").textContent =
+          `${selectedItemInput.value} · ${selectedItemInput.dataset.price} · Keep this ticket for your purchase support request.`;
         shopTicket.hidden = false;
         shopTicket.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      shopItemButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          shopItemButtons.forEach(item => {
+            item.classList.remove("is-selected");
+            item.setAttribute("aria-pressed", "false");
+          });
+          button.classList.add("is-selected");
+          button.setAttribute("aria-pressed", "true");
+          selectedItemInput.value = button.dataset.item;
+          selectedItemInput.dataset.price = button.dataset.price;
+          selectedItemDisplay.querySelector("strong").textContent =
+            `${button.dataset.item} · ${button.dataset.price}`;
+          document.getElementById("shop-login-title").scrollIntoView({ behavior: "smooth" });
+        });
       });
     </script>
   </body>

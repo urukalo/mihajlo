@@ -659,6 +659,32 @@ body::before {
     gap: 1.25rem;
 }
 
+.shop_selected_item {
+    grid-column: 1 / -1;
+    padding: 1rem;
+    border: 3px solid #55b84b;
+    background: #292b27;
+    box-shadow: 4px 4px 0 #130e09;
+}
+
+.shop_selected_item span,
+.shop_selected_item strong {
+    display: block;
+}
+
+.shop_selected_item span {
+    margin-bottom: .5rem;
+    color: rgba(255, 255, 255, .65);
+    font-size: .85rem;
+}
+
+.shop_selected_item strong {
+    color: #fff4d1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
 .shop_login_form label {
     align-self: end;
     color: #fff4d1;
@@ -774,6 +800,11 @@ body::before {
 }
 
 .shop_item {
+    width: 100%;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
     display: grid;
     grid-template-columns: 7.5rem 1fr;
     align-items: stretch;
@@ -785,6 +816,18 @@ body::before {
         linear-gradient(90deg, rgba(255, 255, 255, .035) 50%, transparent 50%) 0 0 / 24px 24px,
         #292b27;
     box-shadow: 5px 5px 0 #130e09;
+}
+
+.shop_item:hover,
+.shop_item:focus-visible,
+.shop_item.is-selected {
+    border-color: #55b84b;
+    transform: translateY(-2px);
+}
+
+.shop_item:focus-visible {
+    outline: 4px solid #fff4d1;
+    outline-offset: 4px;
 }
 
 .shop_item_image {
@@ -807,7 +850,8 @@ body::before {
     border-left: 3px solid #55b84b;
 }
 
-.shop_item_text h3 {
+.shop_item_text strong {
+    display: block;
     margin: 0 0 .75rem;
     color: #fff4d1;
     font-family: 'Press Start 2P', monospace;
@@ -816,7 +860,8 @@ body::before {
     text-shadow: 2px 2px 0 #24170f;
 }
 
-.shop_item_text p {
+.shop_item_text > span {
+    display: block;
     margin: 0;
     color: rgba(255, 255, 255, .72);
     font-size: 1rem;
@@ -1296,6 +1341,9 @@ body::before {
     .shop_login_safety {
         grid-column: 1;
     }
+    .shop_selected_item {
+        grid-column: 1;
+    }
     .shop_items_heading {
         align-items: flex-start;
         flex-direction: column;
@@ -1314,10 +1362,10 @@ body::before {
     .shop_item_text {
         padding: .5rem .75rem;
     }
-    .shop_item_text h3 {
+    .shop_item_text strong {
         font-size: clamp(.65rem, 3vw, .85rem);
     }
-    .shop_item_text p {
+    .shop_item_text > span {
         font-size: .9rem;
     }
     .contact_us_link {
@@ -1439,11 +1487,11 @@ body::before {
     .shop_item_text {
         padding: .35rem .5rem;
     }
-    .shop_item_text h3 {
+    .shop_item_text strong {
         margin-bottom: .45rem;
         font-size: .6rem;
     }
-    .shop_item_text p {
+    .shop_item_text > span {
         font-size: .75rem;
     }
     .contact_us_link {
