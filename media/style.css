@@ -193,16 +193,32 @@ body {
 .main1 {
     padding-top: calc(var(--nice-padding) + 2rem);
     display:flex;
+    position: relative;
     width: 100%;
     align-self: center;
     flex-direction: column;
     align-items: center;
     align-content: center;
     justify-content: center;
-    background: rgba(0, 0, 0, .5) url('https://imgur.com/cGMLytH.png');
-    background-blend-mode: darken;
-    background-repeat: no-repeat;
-    background-position: 50% 50%;
+    overflow: hidden;
+}
+
+.main1::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background:
+        linear-gradient(rgba(3, 8, 24, .48), rgba(3, 8, 24, .72)),
+        url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=3840&q=90')
+        center / cover no-repeat;
+    filter: blur(8px);
+    transform: scale(1.04);
+    z-index: 0;
+}
+
+.main1 > * {
+    position: relative;
+    z-index: 1;
 }
 
 .main1_logo_a {
