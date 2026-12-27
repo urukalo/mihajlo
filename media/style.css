@@ -225,6 +225,7 @@ body {
 
 .main1_description {
     text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
     font-size:3rem;
     margin-bottom: var(--nice-padding);
     margin-left: 1rem;
@@ -241,6 +242,7 @@ body {
     padding-left: 2rem;
     padding-right: 2rem;
     font-size: 2rem;
+    font-family: 'Space Grotesk', sans-serif;
     background-color: var(--accent2_transp);
     border: 0px;
     border-radius: var(--roundness);
