@@ -173,6 +173,25 @@
           <p id="shop_payment_code_details">Keep this code and send it to us on Discord to receive your items.</p>
         </div>
       </section>
+      <section class="creeper_game" aria-labelledby="creeper-game-title">
+        <div class="creeper_game_heading">
+          <span class="creeper_game_label">Bonus minigame</span>
+          <h2 id="creeper-game-title">CREEPER PONG</h2>
+          <p>Move your creeper with <kbd>W</kbd>/<kbd>S</kbd> or the arrow keys. Beat the bot!</p>
+        </div>
+        <div class="creeper_game_score" aria-live="polite">
+          <span>You <strong id="creeper_player_score">0</strong></span>
+          <span>Bot <strong id="creeper_bot_score">0</strong></span>
+        </div>
+        <canvas class="creeper_game_canvas" id="creeper_game_canvas" width="960" height="540" tabindex="0" aria-label="Creeper Pong game. Use W and S or the arrow keys to move.">
+          Your browser does not support the canvas element.
+        </canvas>
+        <div class="creeper_game_controls" aria-label="Touch controls">
+          <button type="button" data-direction="up" aria-label="Move creeper up">▲</button>
+          <button type="button" data-direction="down" aria-label="Move creeper down">▼</button>
+        </div>
+        <button class="creeper_game_start" id="creeper_game_start" type="button">START GAME</button>
+      </section>
       <p class="server_fairness_notice">This server is not pay-to-win.</p>
     </div>
     <script>
@@ -295,6 +314,181 @@
       if (returnParams.get("paypal_success") === "true") {
         showPaymentCode();
       }
+    </script>
+    <script>
+      (() => {
+        const canvas = document.getElementById("creeper_game_canvas");
+        const context = canvas.getContext("2d");
+        const startButton = document.getElementById("creeper_game_start");
+        const playerScoreElement = document.getElementById("creeper_player_score");
+        const botScoreElement = document.getElementById("creeper_bot_score");
+        const controlButtons = document.querySelectorAll(".creeper_game_controls button");
+        const keys = new Set();
+        const game = {
+          running: false,
+          playerScore: 0,
+          botScore: 0,
+          playerY: 210,
+          botY: 210,
+          ballX: 480,
+          ballY: 270,
+          ballVX: 6,
+          ballVY: 4,
+          lastTime: 0
+        };
+        const creeper = { width: 72, height: 120, speed: 430 };
+        const ballRadius = 12;
+
+        function resetBall(towardPlayer) {
+          game.ballX = canvas.width / 2;
+          game.ballY = canvas.height / 2;
+          game.ballVX = (towardPlayer ? -1 : 1) * (5 + Math.random() * 2);
+          game.ballVY = (Math.random() > .5 ? 1 : -1) * (3 + Math.random() * 3);
+        }
+
+        function drawCreeper(x, y, isBot) {
+          context.fillStyle = "#4fbd43";
+          context.fillRect(x, y, creeper.width, creeper.height);
+          context.fillStyle = "#1e3421";
+          context.fillRect(x + 13, y + 28, 14, 14);
+          context.fillRect(x + 45, y + 28, 14, 14);
+          context.fillRect(x + 29, y + 48, 14, 20);
+          context.fillRect(x + 18, y + 68, 36, 14);
+          context.fillRect(x + 18, y + 82, 14, 18);
+          context.fillRect(x + 40, y + 82, 14, 18);
+          context.fillStyle = isBot ? "#ffe06b" : "#fff4d1";
+          context.fillRect(x + 5, y + 5, 12, 12);
+          context.fillRect(x + creeper.width - 17, y + 5, 12, 12);
+        }
+
+        function draw() {
+          context.fillStyle = "#111713";
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          context.fillStyle = "#263c2a";
+          for (let y = 18; y < canvas.height; y += 48) {
+            context.fillRect(canvas.width / 2 - 4, y, 8, 24);
+          }
+          context.fillStyle = "#55b84b";
+          context.fillRect(0, 0, canvas.width, 8);
+          context.fillRect(0, canvas.height - 8, canvas.width, 8);
+
+          drawCreeper(24, game.playerY, false);
+          drawCreeper(canvas.width - 24 - creeper.width, game.botY, true);
+
+          context.fillStyle = "#fff4d1";
+          context.beginPath();
+          context.arc(game.ballX, game.ballY, ballRadius, 0, Math.PI * 2);
+          context.fill();
+          context.fillStyle = "#24170f";
+          context.fillRect(game.ballX - 3, game.ballY - 3, 6, 6);
+        }
+
+        function update(delta) {
+          let direction = 0;
+          if (keys.has("w") || keys.has("arrowup")) direction -= 1;
+          if (keys.has("s") || keys.has("arrowdown")) direction += 1;
+          game.playerY += direction * creeper.speed * delta;
+
+          const botCenter = game.botY + creeper.height / 2;
+          const botTarget = game.ballY;
+          const botMove = Math.max(-1, Math.min(1, (botTarget - botCenter) / 55));
+          game.botY += botMove * creeper.speed * .72 * delta;
+
+          game.playerY = Math.max(8, Math.min(canvas.height - creeper.height - 8, game.playerY));
+          game.botY = Math.max(8, Math.min(canvas.height - creeper.height - 8, game.botY));
+
+          game.ballX += game.ballVX * delta * 60;
+          game.ballY += game.ballVY * delta * 60;
+
+          if (game.ballY - ballRadius < 8 || game.ballY + ballRadius > canvas.height - 8) {
+            game.ballVY *= -1;
+            game.ballY = Math.max(8 + ballRadius, Math.min(canvas.height - 8 - ballRadius, game.ballY));
+          }
+
+          const playerX = 24;
+          const botX = canvas.width - 24 - creeper.width;
+          if (
+            game.ballVX < 0 &&
+            game.ballX - ballRadius <= playerX + creeper.width &&
+            game.ballX > playerX &&
+            game.ballY + ballRadius > game.playerY &&
+            game.ballY - ballRadius < game.playerY + creeper.height
+          ) {
+            game.ballVX = Math.abs(game.ballVX) + .35;
+            game.ballVY += direction * 1.5;
+            game.ballX = playerX + creeper.width + ballRadius;
+          }
+
+          if (
+            game.ballVX > 0 &&
+            game.ballX + ballRadius >= botX &&
+            game.ballX < botX + creeper.width &&
+            game.ballY + ballRadius > game.botY &&
+            game.ballY - ballRadius < game.botY + creeper.height
+          ) {
+            game.ballVX = -Math.abs(game.ballVX) - .35;
+            game.ballY += (game.ballY - (game.botY + creeper.height / 2)) * .04;
+            game.ballX = botX - ballRadius;
+          }
+
+          if (game.ballX < -ballRadius) {
+            game.botScore += 1;
+            botScoreElement.textContent = game.botScore;
+            resetBall(false);
+          } else if (game.ballX > canvas.width + ballRadius) {
+            game.playerScore += 1;
+            playerScoreElement.textContent = game.playerScore;
+            resetBall(true);
+          }
+        }
+
+        function loop(time) {
+          const delta = Math.min((time - game.lastTime) / 1000, .03);
+          game.lastTime = time;
+          if (game.running) update(delta);
+          draw();
+          requestAnimationFrame(loop);
+        }
+
+        function startGame() {
+          game.running = true;
+          game.playerScore = 0;
+          game.botScore = 0;
+          playerScoreElement.textContent = "0";
+          botScoreElement.textContent = "0";
+          startButton.textContent = "RESTART GAME";
+          resetBall(false);
+          canvas.focus();
+        }
+
+        startButton.addEventListener("click", startGame);
+        document.addEventListener("keydown", (event) => {
+          const key = event.key.toLowerCase();
+          if (["w", "s", "arrowup", "arrowdown"].includes(key)) {
+            event.preventDefault();
+            keys.add(key);
+          }
+        });
+        document.addEventListener("keyup", (event) => keys.delete(event.key.toLowerCase()));
+
+        controlButtons.forEach((button) => {
+          const setDirection = (active) => {
+            const key = button.dataset.direction === "up" ? "arrowup" : "arrowdown";
+            active ? keys.add(key) : keys.delete(key);
+          };
+          button.addEventListener("pointerdown", (event) => {
+            event.preventDefault();
+            button.setPointerCapture(event.pointerId);
+            setDirection(true);
+          });
+          button.addEventListener("pointerup", () => setDirection(false));
+          button.addEventListener("pointercancel", () => setDirection(false));
+        });
+
+        resetBall(false);
+        draw();
+        requestAnimationFrame(loop);
+      })();
     </script>
   </body>
 </html>
