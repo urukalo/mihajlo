@@ -307,6 +307,7 @@ body::before {
 .market {
     position: relative;
     isolation: isolate;
+    box-sizing: border-box;
     width: min(92%, 72rem);
     min-height: 28rem;
     margin: 5rem auto 7rem;
@@ -819,7 +820,7 @@ body::before {
         display: none;
     }
     .market {
-        width: calc(100% - 2rem);
+        width: calc(100% - 1.5rem);
         min-height: 22rem;
         margin-top: 3.5rem;
         margin-bottom: 4rem;
@@ -829,7 +830,9 @@ body::before {
         padding: 2rem 1.25rem;
     }
     .market_title {
-        font-size: clamp(2.25rem, 13vw, 4.25rem);
+        max-width: 100%;
+        font-size: clamp(2.1rem, 12vw, 4.25rem);
+        line-height: 1.2;
         text-shadow:
             3px 3px 0 var(--accent2),
             6px 6px 0 rgba(0, 0, 0, .7),
@@ -869,6 +872,33 @@ body::before {
     }
 }
 @media only screen and (max-width: 360px) {
+    .market {
+        width: calc(100% - 1rem);
+        min-height: 18rem;
+        margin-top: 2.5rem;
+        margin-bottom: 3.5rem;
+    }
+    .market::after {
+        inset: .75rem;
+    }
+    .market_content {
+        min-height: 18rem;
+        padding: 1.25rem;
+    }
+    .market_label {
+        margin-bottom: 1.75rem;
+        font-size: .5rem;
+        letter-spacing: .1em;
+    }
+    .market_title {
+        font-size: clamp(1.9rem, 12vw, 2.75rem);
+    }
+    .market_status {
+        margin-top: 1.75rem;
+        padding: .65rem .75rem;
+        font-size: .5rem;
+        letter-spacing: .1em;
+    }
     .main3_join_categories {
         font-size:1rem;
     }
