@@ -802,7 +802,7 @@ footer {
 
 @media (max-width: 900px) {
   body {
-    padding-right: 0;
+    padding-right: 44px;
   }
 
   .desktop_navbar {
@@ -815,7 +815,7 @@ footer {
     left: 4%;
     z-index: 10;
     display: flex;
-    width: 92%;
+    width: calc(92% - 44px);
     min-height: 3.8rem;
     padding: .55rem .65rem .55rem 1rem;
     align-items: center;
@@ -826,7 +826,18 @@ footer {
   }
 
   .matrix_sidebar {
-    display: none;
+    display: block;
+    width: 44px;
+  }
+
+  .matrix_scroll_rail {
+    right: .8rem;
+    width: 1.15rem;
+  }
+
+  .matrix_scroll_percent {
+    right: .25rem;
+    font-size: .45rem;
   }
 
   .mobile_navbar .icon {
