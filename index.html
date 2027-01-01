@@ -46,7 +46,6 @@
 
     <aside class="matrix_sidebar" aria-label="Matrix scroll navigation">
       <canvas id="matrix_canvas" aria-hidden="true"></canvas>
-      <div class="matrix_sidebar_label">SCROLL // MATRIX</div>
       <button class="matrix_scroll_rail" id="matrix_scroll_rail" type="button" aria-label="Scroll page">
         <span class="matrix_scroll_track"></span>
         <span class="matrix_scroll_thumb" id="matrix_scroll_thumb"></span>
@@ -261,11 +260,35 @@
         matrixPercent.textContent = `${String(percent).padStart(2, "0")}%`;
       }
 
-      matrixRail.addEventListener("click", (event) => {
+      function scrollFromMatrixRail(event) {
         const rect = matrixRail.getBoundingClientRect();
         const progress = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
         const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        window.scrollTo({ top: scrollable * progress, behavior: "smooth" });
+        window.scrollTo({ top: scrollable * progress, behavior: "auto" });
+      }
+
+      matrixRail.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        matrixRail.setPointerCapture(event.pointerId);
+        matrixRail.classList.add("is-dragging");
+        scrollFromMatrixRail(event);
+      });
+
+      matrixRail.addEventListener("pointermove", (event) => {
+        if (matrixRail.hasPointerCapture(event.pointerId)) {
+          scrollFromMatrixRail(event);
+        }
+      });
+
+      matrixRail.addEventListener("pointerup", (event) => {
+        matrixRail.classList.remove("is-dragging");
+        if (matrixRail.hasPointerCapture(event.pointerId)) {
+          matrixRail.releasePointerCapture(event.pointerId);
+        }
+      });
+
+      matrixRail.addEventListener("pointercancel", () => {
+        matrixRail.classList.remove("is-dragging");
       });
 
       matrixSidebar.addEventListener("wheel", (event) => {

@@ -188,22 +188,6 @@ button {
   opacity: .9;
 }
 
-.matrix_sidebar_label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  padding: .35rem .55rem;
-  color: rgba(53, 243, 255, .72);
-  background: rgba(3, 5, 12, .72);
-  font-family: var(--mono);
-  font-size: .48rem;
-  letter-spacing: .12em;
-  white-space: nowrap;
-  transform: translate(-50%, -50%) rotate(90deg);
-  pointer-events: none;
-}
-
 .matrix_scroll_rail {
   position: absolute;
   top: 8%;
@@ -237,8 +221,13 @@ button {
   background: rgba(53, 243, 255, .16);
   box-shadow: 0 0 14px rgba(53, 243, 255, .42);
   transform: translateX(-50%);
-  transition: transform .12s linear;
+  transition: transform .12s linear, background .2s, box-shadow .2s;
   pointer-events: none;
+}
+
+.matrix_scroll_rail.is-dragging .matrix_scroll_thumb {
+  background: rgba(53, 243, 255, .42);
+  box-shadow: 0 0 22px rgba(53, 243, 255, .72);
 }
 
 .matrix_scroll_percent {
