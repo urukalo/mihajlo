@@ -21,7 +21,6 @@
         <span>PEPPER//PVP</span>
       </a>
       <div class="nav_links">
-        <a class="desktop_navbar_link" href="#market">Market</a>
         <a class="desktop_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
         <a class="desktop_navbar_link nav_accent" href="https://discord.gg/h6FkEYSUWT">Join Discord</a>
       </div>
@@ -36,7 +35,6 @@
         <i class="fa fa-bars"></i>
       </button>
       <div id="mobile_navbar_links">
-        <a class="mobile_navbar_link" href="#market">Market</a>
         <a class="mobile_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
         <a class="mobile_navbar_link" href="https://discord.gg/h6FkEYSUWT">Join Discord</a>
       </div>
@@ -77,29 +75,9 @@
         </div>
       </section>
 
-      <section class="market" id="market" aria-labelledby="market-title">
-        <div class="market_holo" aria-hidden="true">
-          <span class="holo_ring ring_a"></span>
-          <span class="holo_ring ring_b"></span>
-          <span class="holo_ring ring_c"></span>
-          <span class="holo_core">
-            <img src="https://media.istockphoto.com/id/1672631523/nl/vector/flat-vector-red-spicy-chili-pepper-icon-jalapeno-pepper-design-template-for-asian-and.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=d3VRB-I7P7V0kL4Chso_O1ucnGX-jp6yDBQaucI4OwU=" alt="Red spicy chili pepper icon">
-          </span>
-        </div>
-        <div class="market_content">
-          <span class="section_index">01 // EXCHANGE NODE</span>
-          <h2 id="market-title">MARKET<br><em>UPLINK</em></h2>
-          <p>Acquire keys and crates through the server exchange network.</p>
-          <div class="market_status">
-            <span><i></i> EXCHANGE ONLINE</span>
-            <strong>BUY KEYS + CRATES</strong>
-          </div>
-        </div>
-      </section>
-
       <section class="contact" aria-labelledby="contact-title">
         <div>
-          <span class="section_index">02 // TRANSMISSION</span>
+          <span class="section_index">01 // TRANSMISSION</span>
           <h2 id="contact-title">NEED DIRECT <em>ACCESS?</em></h2>
         </div>
         <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
@@ -159,7 +137,7 @@
       const matrixThumb = document.getElementById("matrix_scroll_thumb");
       const matrixPercent = document.getElementById("matrix_scroll_percent");
       const matrixCharacters = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホABCDEFGHIJKLMNOPQRSTUVWXYZ";
-      const matrixFontSize = 14;
+      const matrixFontSize = 12;
       let matrixDrops = [];
       let matrixColumns = 0;
 
@@ -198,7 +176,7 @@
           if (y > matrixSidebar.clientHeight && Math.random() > .965) {
             matrixDrops[column] = Math.floor(Math.random() * -18);
           } else {
-            matrixDrops[column] += .34;
+            matrixDrops[column] += .45;
           }
         }
         requestAnimationFrame(drawMatrix);
