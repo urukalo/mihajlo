@@ -717,16 +717,19 @@ main {
 
 .holo_core {
   display: grid;
-  width: 22%;
+  width: 42%;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid var(--cyan);
-  background: rgba(53, 243, 255, .12);
-  color: var(--cyan);
-  font-size: 2.5rem;
-  font-weight: 700;
-  box-shadow: 0 0 35px rgba(53, 243, 255, .35);
   transform: rotateZ(-45deg);
+}
+
+.holo_core img {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 35px rgba(53, 243, 255, .35);
 }
 
 .contact {
