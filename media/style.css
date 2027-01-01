@@ -24,6 +24,7 @@ html {
 body {
   margin: 0;
   overflow-x: hidden;
+  padding-right: 96px;
   isolation: isolate;
   background:
     radial-gradient(circle at 70% 10%, rgba(157, 85, 255, .17), transparent 28%),
@@ -89,13 +90,13 @@ button {
 .desktop_navbar {
   position: fixed;
   top: 1.25rem;
-  left: 50%;
+  left: auto;
   z-index: 10;
   display: flex;
-  width: min(92%, 82rem);
+  width: min(82rem, calc(92% - 96px));
   min-height: 4.25rem;
   padding: .65rem .85rem .65rem 1.25rem;
-  transform: translateX(-50%);
+  right: 96px;
   align-items: center;
   justify-content: space-between;
   border: 1px solid var(--line);
@@ -155,6 +156,101 @@ button {
 
 .mobile_navbar {
   display: none;
+}
+
+.matrix_sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 12;
+  width: 96px;
+  height: 100vh;
+  overflow: hidden;
+  border-left: 1px solid rgba(53, 243, 255, .22);
+  background: rgba(3, 5, 12, .82);
+  box-shadow: -18px 0 45px rgba(53, 243, 255, .055);
+  backdrop-filter: blur(8px);
+}
+
+.matrix_sidebar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(3, 5, 12, .72), transparent 14%, transparent 84%, rgba(3, 5, 12, .9));
+}
+
+#matrix_canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .9;
+}
+
+.matrix_sidebar_label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  padding: .35rem .55rem;
+  color: rgba(53, 243, 255, .72);
+  background: rgba(3, 5, 12, .72);
+  font-family: var(--mono);
+  font-size: .48rem;
+  letter-spacing: .12em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(90deg);
+  pointer-events: none;
+}
+
+.matrix_scroll_rail {
+  position: absolute;
+  top: 8%;
+  right: 1.15rem;
+  z-index: 3;
+  width: 1.15rem;
+  height: 84%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: ns-resize;
+}
+
+.matrix_scroll_track {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: rgba(53, 243, 255, .22);
+  transform: translateX(-50%);
+}
+
+.matrix_scroll_thumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: .55rem;
+  height: 2.5rem;
+  border: 1px solid var(--cyan);
+  background: rgba(53, 243, 255, .16);
+  box-shadow: 0 0 14px rgba(53, 243, 255, .42);
+  transform: translateX(-50%);
+  transition: transform .12s linear;
+  pointer-events: none;
+}
+
+.matrix_scroll_percent {
+  position: absolute;
+  right: .55rem;
+  bottom: 1.25rem;
+  z-index: 3;
+  color: rgba(53, 243, 255, .72);
+  font-family: var(--mono);
+  font-size: .52rem;
+  letter-spacing: .08em;
+  pointer-events: none;
 }
 
 main {
@@ -713,6 +809,10 @@ footer {
 }
 
 @media (max-width: 900px) {
+  body {
+    padding-right: 0;
+  }
+
   .desktop_navbar {
     display: none;
   }
@@ -731,6 +831,10 @@ footer {
     border: 1px solid var(--line);
     background: rgba(5, 8, 22, .88);
     backdrop-filter: blur(20px);
+  }
+
+  .matrix_sidebar {
+    display: none;
   }
 
   .mobile_navbar .icon {

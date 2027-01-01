@@ -44,6 +44,16 @@
       </div>
     </div>
 
+    <aside class="matrix_sidebar" aria-label="Matrix scroll navigation">
+      <canvas id="matrix_canvas" aria-hidden="true"></canvas>
+      <div class="matrix_sidebar_label">SCROLL // MATRIX</div>
+      <button class="matrix_scroll_rail" id="matrix_scroll_rail" type="button" aria-label="Scroll page">
+        <span class="matrix_scroll_track"></span>
+        <span class="matrix_scroll_thumb" id="matrix_scroll_thumb"></span>
+      </button>
+      <span class="matrix_scroll_percent" id="matrix_scroll_percent">00%</span>
+    </aside>
+
     <main id="home">
       <section class="hero">
         <div class="hero_grid" aria-hidden="true"></div>
@@ -190,6 +200,84 @@
           copyStatus.textContent = copied ? "IP copied to neural clipboard" : "Clipboard unavailable — copy play.example.com manually";
         }
       });
+
+      const matrixSidebar = document.querySelector(".matrix_sidebar");
+      const matrixCanvas = document.getElementById("matrix_canvas");
+      const matrixContext = matrixCanvas.getContext("2d");
+      const matrixRail = document.getElementById("matrix_scroll_rail");
+      const matrixThumb = document.getElementById("matrix_scroll_thumb");
+      const matrixPercent = document.getElementById("matrix_scroll_percent");
+      const matrixCharacters = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const matrixFontSize = 14;
+      let matrixDrops = [];
+      let matrixColumns = 0;
+
+      function resizeMatrix() {
+        const ratio = window.devicePixelRatio || 1;
+        matrixCanvas.width = matrixSidebar.clientWidth * ratio;
+        matrixCanvas.height = matrixSidebar.clientHeight * ratio;
+        matrixCanvas.style.width = `${matrixSidebar.clientWidth}px`;
+        matrixCanvas.style.height = `${matrixSidebar.clientHeight}px`;
+        matrixContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+        matrixColumns = Math.ceil(matrixSidebar.clientWidth / matrixFontSize);
+        matrixDrops = Array.from({ length: matrixColumns }, () =>
+          Math.floor(Math.random() * -30)
+        );
+      }
+
+      function randomMatrixCharacter() {
+        return matrixCharacters[Math.floor(Math.random() * matrixCharacters.length)];
+      }
+
+      function drawMatrix() {
+        matrixContext.fillStyle = "rgba(3, 5, 12, .12)";
+        matrixContext.fillRect(0, 0, matrixSidebar.clientWidth, matrixSidebar.clientHeight);
+        matrixContext.font = `700 ${matrixFontSize}px "Space Mono", monospace`;
+
+        for (let column = 0; column < matrixColumns; column += 1) {
+          const x = column * matrixFontSize;
+          const y = matrixDrops[column] * matrixFontSize;
+          const character = randomMatrixCharacter();
+          matrixContext.fillStyle = Math.random() > .88 ? "#ffffff" : "#35f3ff";
+          matrixContext.shadowColor = "#35f3ff";
+          matrixContext.shadowBlur = Math.random() > .9 ? 12 : 4;
+          matrixContext.fillText(character, x, y);
+          matrixContext.shadowBlur = 0;
+
+          if (y > matrixSidebar.clientHeight && Math.random() > .965) {
+            matrixDrops[column] = Math.floor(Math.random() * -18);
+          } else {
+            matrixDrops[column] += .34;
+          }
+        }
+        requestAnimationFrame(drawMatrix);
+      }
+
+      function updateMatrixScroll() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+        const percent = Math.round(progress * 100);
+        matrixThumb.style.transform = `translateY(${progress * (matrixRail.clientHeight - matrixThumb.clientHeight)}px)`;
+        matrixPercent.textContent = `${String(percent).padStart(2, "0")}%`;
+      }
+
+      matrixRail.addEventListener("click", (event) => {
+        const rect = matrixRail.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo({ top: scrollable * progress, behavior: "smooth" });
+      });
+
+      matrixSidebar.addEventListener("wheel", (event) => {
+        event.preventDefault();
+        window.scrollBy({ top: event.deltaY * 1.35, behavior: "smooth" });
+      }, { passive: false });
+
+      window.addEventListener("resize", resizeMatrix);
+      window.addEventListener("scroll", updateMatrixScroll, { passive: true });
+      resizeMatrix();
+      updateMatrixScroll();
+      drawMatrix();
     </script>
   </body>
 </html>
