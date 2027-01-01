@@ -3,105 +3,197 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pepper PVP</title>
+    <meta name="theme-color" content="#050816">
+    <title>Pepper PVP // Neural Arena</title>
     <link rel="stylesheet" href="media/style.css">
-    <link href="https://fonts.bunny.net/css?family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
-    <link href="https://fonts.bunny.net/css?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   </head>
   <body>
-    <nav class="desktop_navbar">
-      <a href="https://minecraft.wiki/" class="desktop_navbar_link">MC Wiki</a>
-      <a href="https://discord.gg/h6FkEYSUWT" class="desktop_navbar_link">Discord</a>
-    </nav>
-    <div class="mobile_navbar">
-      <div id="mobile_navbar_links">
-        <a class="mobile_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
-        <a class="mobile_navbar_link" href="https://discord.gg/h6FkEYSUWT">Discord</a>
+    <div class="ambient ambient_one" aria-hidden="true"></div>
+    <div class="ambient ambient_two" aria-hidden="true"></div>
+    <div class="scanline" aria-hidden="true"></div>
+
+    <nav class="desktop_navbar" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Pepper PVP home">
+        <span class="brand_mark">P</span>
+        <span>PEPPER//PVP</span>
+      </a>
+      <div class="nav_links">
+        <a class="desktop_navbar_link" href="#systems">Systems</a>
+        <a class="desktop_navbar_link" href="#market">Market</a>
+        <a class="desktop_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
+        <a class="desktop_navbar_link nav_accent" href="https://discord.gg/h6FkEYSUWT">Join Discord</a>
       </div>
-      <div class="icon" id="mobile_navbar_toggle" role="button" tabindex="0" aria-label="Toggle navigation" aria-controls="mobile_navbar_links" aria-expanded="false">
+    </nav>
+
+    <div class="mobile_navbar">
+      <a class="brand" href="#home">
+        <span class="brand_mark">P</span>
+        <span>PEPPER//PVP</span>
+      </a>
+      <button class="icon" id="mobile_navbar_toggle" type="button" aria-label="Toggle navigation" aria-controls="mobile_navbar_links" aria-expanded="false">
         <i class="fa fa-bars"></i>
+      </button>
+      <div id="mobile_navbar_links">
+        <a class="mobile_navbar_link" href="#systems">Systems</a>
+        <a class="mobile_navbar_link" href="#market">Market</a>
+        <a class="mobile_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
+        <a class="mobile_navbar_link" href="https://discord.gg/h6FkEYSUWT">Join Discord</a>
       </div>
     </div>
-    <div class="mainflex">
-      <div class="main1">
-        <div class="main1_description">
-          <span class="main1_description_label">PepperPVP server</span>
-          <p><span>A perfect</span> PVP <b>&amp;</b> survival server <em>for you</em></p>
-        </div>
-        <div class="main1_placeholders">
-          <span class="main1_placeholder">
-            <img class="main1_placeholder_image" src="media/train.svg" alt="Training arena illustration">
-            <span class="main1_placeholder_text">Train</span>
-          </span>
-          <span class="main1_placeholder">
-            <img class="main1_placeholder_image" src="media/survive.svg" alt="Survival landscape illustration">
-            <span class="main1_placeholder_text">Survive</span>
-          </span>
-          <span class="main1_placeholder">
-            <img class="main1_placeholder_image" src="media/prosper.svg" alt="Prosperous village illustration">
-            <span class="main1_placeholder_text">Prospare</span>
-          </span>
-        </div>
-        <div class="main1_ipcopier_div">
-          <button class="main1_ipcopier" id="copy_server_ip" type="button">
-            <span class="main1_ipcopier_text1">Server IP</span>
-            <br>
-            <span class="main1_ipcopier_text2">copy here</span>
-          </button>
-      </div>
-      <section class="market" aria-labelledby="market-title">
-        <div class="market_scene" aria-hidden="true">
-          <span class="market_cloud market_cloud_one"></span>
-          <span class="market_cloud market_cloud_two"></span>
-          <span class="market_sun"></span>
-          <div class="market_island">
-            <span class="market_cube market_cube_one"></span>
-            <span class="market_cube market_cube_two"></span>
-            <span class="market_cube market_cube_three"></span>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero_grid" aria-hidden="true"></div>
+        <div class="hero_copy">
+          <div class="eyebrow"><span></span> Neural server network // online</div>
+          <h1>ENTER THE<br><strong>PEPPER</strong> ARENA</h1>
+          <p>A next-generation PVP and survival environment engineered for speed, strategy, and infinite progression.</p>
+          <div class="hero_actions">
+            <button class="primary_action" id="copy_server_ip" type="button">
+              <span>SERVER IP</span>
+              <strong>play.example.com</strong>
+              <i class="fa fa-copy"></i>
+            </button>
+            <a class="secondary_action" href="#systems">EXPLORE SYSTEMS <i class="fa fa-arrow-down"></i></a>
           </div>
+          <span class="copy_status" id="copy_status" aria-live="polite"></span>
         </div>
-        <div class="market_content">
-          <span class="market_label">Server shop</span>
-          <h2 class="market_title" id="market-title">MARKET</h2>
-          <span class="market_status">Buy keys and crates</span>
+        <div class="hero_core" aria-hidden="true">
+          <div class="core_orbit orbit_one"></div>
+          <div class="core_orbit orbit_two"></div>
+          <div class="core_orbit orbit_three"></div>
+          <div class="core_sphere">
+            <span>P</span>
+          </div>
+          <div class="core_data data_one">LATENCY // 08MS</div>
+          <div class="core_data data_two">NODE // 01</div>
+          <div class="core_data data_three">SYNC // 99.9%</div>
         </div>
       </section>
-      <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
-        Contact us
-      </a>
-    </div>
+
+      <section class="systems" id="systems" aria-labelledby="systems-title">
+        <div class="section_header">
+          <div>
+            <span class="section_index">01 // CORE MODULES</span>
+            <h2 id="systems-title">CHOOSE YOUR <em>PROTOCOL</em></h2>
+          </div>
+          <p>Three adaptive systems. One connected world.</p>
+        </div>
+        <div class="system_cards">
+          <article class="system_card card_cyan">
+            <span class="card_number">01</span>
+            <div class="card_visual">
+              <img src="media/train.svg" alt="Training arena illustration">
+              <span class="visual_grid"></span>
+            </div>
+            <div class="card_copy">
+              <span>COMBAT PROTOCOL</span>
+              <h3>TRAIN</h3>
+              <p>Calibrate your reflexes in a high-speed combat simulation.</p>
+            </div>
+          </article>
+          <article class="system_card card_violet">
+            <span class="card_number">02</span>
+            <div class="card_visual">
+              <img src="media/survive.svg" alt="Survival landscape illustration">
+              <span class="visual_grid"></span>
+            </div>
+            <div class="card_copy">
+              <span>WORLD PROTOCOL</span>
+              <h3>SURVIVE</h3>
+              <p>Explore a persistent world built for risk, discovery, and dominance.</p>
+            </div>
+          </article>
+          <article class="system_card card_pink">
+            <span class="card_number">03</span>
+            <div class="card_visual">
+              <img src="media/prosper.svg" alt="Prosperous village illustration">
+              <span class="visual_grid"></span>
+            </div>
+            <div class="card_copy">
+              <span>ECONOMY PROTOCOL</span>
+              <h3>PROSPER</h3>
+              <p>Build your empire and transform resources into lasting power.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="market" id="market" aria-labelledby="market-title">
+        <div class="market_holo" aria-hidden="true">
+          <span class="holo_ring ring_a"></span>
+          <span class="holo_ring ring_b"></span>
+          <span class="holo_ring ring_c"></span>
+          <span class="holo_core">P</span>
+        </div>
+        <div class="market_content">
+          <span class="section_index">02 // EXCHANGE NODE</span>
+          <h2 id="market-title">MARKET<br><em>UPLINK</em></h2>
+          <p>Acquire keys and crates through the server exchange network.</p>
+          <div class="market_status">
+            <span><i></i> EXCHANGE ONLINE</span>
+            <strong>BUY KEYS + CRATES</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <div>
+          <span class="section_index">03 // TRANSMISSION</span>
+          <h2 id="contact-title">NEED DIRECT <em>ACCESS?</em></h2>
+        </div>
+        <a class="contact_us_link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukatroskok122@gmail.com" target="_blank" rel="noopener noreferrer">
+          OPEN SECURE CHANNEL <i class="fa fa-arrow-up-right"></i>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span>PEPPER//PVP NETWORK</span>
+      <span>NEURAL ARENA // 2027</span>
+    </footer>
+
     <script>
       const mobileNavbarToggle = document.getElementById("mobile_navbar_toggle");
       const mobileNavbarLinks = document.getElementById("mobile_navbar_links");
 
       function toggleMobileNavbar() {
-        const isOpen = mobileNavbarLinks.style.display === "flex";
-        mobileNavbarLinks.style.display = isOpen ? "none" : "flex";
+        const isOpen = mobileNavbarToggle.getAttribute("aria-expanded") === "true";
         mobileNavbarToggle.setAttribute("aria-expanded", String(!isOpen));
+        mobileNavbarLinks.classList.toggle("is-open", !isOpen);
       }
 
       mobileNavbarToggle.addEventListener("click", toggleMobileNavbar);
-      mobileNavbarToggle.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          toggleMobileNavbar();
+      mobileNavbarLinks.addEventListener("click", (event) => {
+        if (event.target.matches("a")) {
+          mobileNavbarToggle.setAttribute("aria-expanded", "false");
+          mobileNavbarLinks.classList.remove("is-open");
         }
       });
 
       const copyServerIpButton = document.getElementById("copy_server_ip");
+      const copyStatus = document.getElementById("copy_status");
 
       copyServerIpButton.addEventListener("click", async () => {
-        await navigator.clipboard.writeText("play.example.com");
-
-        const popup = document.createElement("div");
-        popup.className = "main1_popup";
-        popup.innerHTML = '<h3 class="copy_confirm">Copied IP to clipboard</h3>';
-        copyServerIpButton.after(popup);
-
-        setTimeout(() => popup.remove(), 1000);
+        const ip = "play.example.com";
+        try {
+          await navigator.clipboard.writeText(ip);
+          copyStatus.textContent = "IP copied to neural clipboard";
+        } catch {
+          const temporaryInput = document.createElement("textarea");
+          temporaryInput.value = ip;
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand("copy");
+          temporaryInput.remove();
+          copyStatus.textContent = copied ? "IP copied to neural clipboard" : "Clipboard unavailable — copy play.example.com manually";
+        }
       });
-
     </script>
   </body>
 </html>
