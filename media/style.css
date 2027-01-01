@@ -24,6 +24,7 @@ html {
 body {
   margin: 0;
   overflow-x: hidden;
+  isolation: isolate;
   background:
     radial-gradient(circle at 70% 10%, rgba(157, 85, 255, .17), transparent 28%),
     radial-gradient(circle at 15% 48%, rgba(53, 243, 255, .11), transparent 30%),
@@ -36,7 +37,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: -1;
   opacity: .28;
   background-image:
     linear-gradient(rgba(53, 243, 255, .08) 1px, transparent 1px),
@@ -379,34 +380,6 @@ main {
 .orbit_three {
   transform: rotate(138deg);
   border-color: rgba(255, 79, 216, .45);
-}
-
-.core_data {
-  position: absolute;
-  padding: .35rem .55rem;
-  border-left: 2px solid var(--cyan);
-  background: rgba(5, 8, 22, .72);
-  color: var(--cyan);
-  font-family: var(--mono);
-  font-size: .55rem;
-  letter-spacing: .08em;
-}
-
-.data_one {
-  top: 18%;
-  right: -2%;
-}
-
-.data_two {
-  bottom: 21%;
-  left: 0;
-}
-
-.data_three {
-  right: 7%;
-  bottom: 5%;
-  border-color: var(--pink);
-  color: var(--pink);
 }
 
 .systems {
