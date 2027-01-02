@@ -11,9 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   </head>
   <body>
-    <div class="ambient ambient_one" aria-hidden="true"></div>
-    <div class="ambient ambient_two" aria-hidden="true"></div>
-    <div class="scanline" aria-hidden="true"></div>
+    <canvas id="matrix_canvas" aria-hidden="true"></canvas>
 
     <nav class="desktop_navbar" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="Pepper PVP home">
@@ -43,7 +41,6 @@
     </div>
 
     <aside class="matrix_sidebar" aria-label="Matrix scroll navigation">
-      <canvas id="matrix_canvas" aria-hidden="true"></canvas>
       <button class="matrix_scroll_rail" id="matrix_scroll_rail" type="button" aria-label="Scroll page">
         <span class="matrix_scroll_track"></span>
         <span class="matrix_scroll_thumb" id="matrix_scroll_thumb"></span>
@@ -53,7 +50,6 @@
 
     <main id="home">
       <section class="hero">
-        <div class="hero_grid" aria-hidden="true"></div>
         <div class="hero_copy">
           <div class="eyebrow"><span></span> Always there, for you</div>
           <h1>ENTER THE<br><strong>REAL ECONOMY</strong></h1>
@@ -136,12 +132,12 @@
 
       function resizeMatrix() {
         const ratio = window.devicePixelRatio || 1;
-        matrixCanvas.width = matrixSidebar.clientWidth * ratio;
-        matrixCanvas.height = matrixSidebar.clientHeight * ratio;
-        matrixCanvas.style.width = `${matrixSidebar.clientWidth}px`;
-        matrixCanvas.style.height = `${matrixSidebar.clientHeight}px`;
+        matrixCanvas.width = window.innerWidth * ratio;
+        matrixCanvas.height = window.innerHeight * ratio;
+        matrixCanvas.style.width = `${window.innerWidth}px`;
+        matrixCanvas.style.height = `${window.innerHeight}px`;
         matrixContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-        matrixColumns = Math.ceil(matrixSidebar.clientWidth / matrixFontSize);
+        matrixColumns = Math.ceil(window.innerWidth / matrixFontSize);
         matrixDrops = Array.from({ length: matrixColumns }, () =>
           Math.floor(Math.random() * -30)
         );
@@ -153,7 +149,7 @@
 
       function drawMatrix() {
         matrixContext.fillStyle = "rgba(3, 5, 12, .12)";
-        matrixContext.fillRect(0, 0, matrixSidebar.clientWidth, matrixSidebar.clientHeight);
+        matrixContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
         matrixContext.font = `700 ${matrixFontSize}px "Space Mono", monospace`;
 
         for (let column = 0; column < matrixColumns; column += 1) {
@@ -166,7 +162,7 @@
           matrixContext.fillText(character, x, y);
           matrixContext.shadowBlur = 0;
 
-          if (y > matrixSidebar.clientHeight && Math.random() > .965) {
+          if (y > window.innerHeight && Math.random() > .965) {
             matrixDrops[column] = Math.floor(Math.random() * -18);
           } else {
             matrixDrops[column] += .45;
