@@ -336,13 +336,15 @@ main {
   width: min(96vw, 100rem);
   margin: 0 auto;
   padding: 9rem 0 10rem;
+  text-align: center;
 }
 
 .leaderboard_header {
   display: flex;
   margin-bottom: 2rem;
-  align-items: end;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
   gap: 2rem;
 }
 
@@ -364,6 +366,7 @@ main {
   display: flex;
   align-items: center;
   gap: .55rem;
+  justify-content: center;
   color: var(--muted);
   font-family: var(--mono);
   font-size: .58rem;
@@ -381,6 +384,7 @@ main {
 .leaderboard_panel {
   position: relative;
   overflow-x: auto;
+  margin: 0 auto;
   border: 1px solid rgba(53, 243, 255, .22);
   background:
     radial-gradient(circle at 50% 0%, rgba(53, 243, 255, .13), transparent 32%),
@@ -399,6 +403,7 @@ main {
   min-height: 7rem;
   padding: 0 2.25rem;
   grid-template-columns: .55fr 1.35fr 3fr .75fr .65fr;
+  justify-content: center;
   align-items: center;
   border-top: 1px solid rgba(53, 243, 255, .12);
   color: var(--muted);
@@ -1077,8 +1082,9 @@ footer {
   }
 
   .leaderboard_header {
-    align-items: start;
+    align-items: center;
     flex-direction: column;
+    text-align: center;
   }
 
   .leaderboard_row {
