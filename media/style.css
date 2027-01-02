@@ -246,12 +246,60 @@ button {
   text-transform: uppercase;
 }
 
+.minecraft_connection {
+  display: flex;
+  margin: .35rem 0 .75rem;
+  padding: .85rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  border: 1px solid rgba(53, 243, 255, .24);
+  background: rgba(53, 243, 255, .035);
+}
+
+.minecraft_connection div {
+  display: grid;
+  gap: .25rem;
+}
+
+.minecraft_connection span,
+.minecraft_connection strong {
+  font-family: var(--mono);
+  font-size: .58rem;
+}
+
+.minecraft_connection span {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.minecraft_connection strong {
+  color: var(--cyan);
+}
+
+.minecraft_connect_button {
+  padding: .65rem .75rem;
+  border: 1px solid var(--cyan);
+  background: transparent;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: .58rem;
+  text-transform: uppercase;
+}
+
 .auth_status {
   min-height: 1.2rem;
   margin: 1rem 0 0;
   color: var(--cyan);
   font-family: var(--mono);
   font-size: .68rem;
+  line-height: 1.5;
+}
+
+.auth_hint {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .58rem;
   line-height: 1.5;
 }
 

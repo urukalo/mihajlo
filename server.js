@@ -46,6 +46,11 @@ const paypalApiBase = process.env.PAYPAL_API_BASE || "https://api-m.sandbox.payp
 const paypalClientId = process.env.PAYPAL_CLIENT_ID;
 const paypalClientSecret = process.env.PAYPAL_CLIENT_SECRET;
 const paypalWebhookId = process.env.PAYPAL_WEBHOOK_ID;
+const discordClientId = process.env.DISCORD_CLIENT_ID;
+const discordClientSecret = process.env.DISCORD_CLIENT_SECRET;
+const discordRedirectUri = process.env.DISCORD_REDIRECT_URI || `${appUrl}/auth/discord/callback`;
+const oauthSessions = new Map();
+const discordConnections = new Map();
 
 async function loadOrders() {
   await fsp.mkdir(dataDirectory, { recursive: true });
@@ -76,6 +81,135 @@ function sendJson(response, statusCode, value) {
     "Cache-Control": "no-store"
   });
   response.end(JSON.stringify(value));
+}
+
+function parseCookies(request) {
+  const cookies = {};
+  for (const part of (request.headers.cookie || "").split(";")) {
+    const separator = part.indexOf("=");
+    if (separator > 0) {
+      cookies[part.slice(0, separator).trim()] = decodeURIComponent(part.slice(separator + 1).trim());
+    }
+  }
+  return cookies;
+}
+
+function setCookie(response, name, value, options = {}) {
+  const attributes = [
+    `${name}=${encodeURIComponent(value)}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax"
+  ];
+  if (options.secure) attributes.push("Secure");
+  if (options.maxAge) attributes.push(`Max-Age=${options.maxAge}`);
+  response.setHeader("Set-Cookie", attributes.join("; "));
+}
+
+function redirect(response, location) {
+  response.writeHead(302, { Location: location, "Cache-Control": "no-store" });
+  response.end();
+}
+
+function base64Url(buffer) {
+  return buffer.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function startDiscordAuth(request, response) {
+  if (!discordClientId || !discordClientSecret) {
+    sendJson(response, 503, { error: "Discord OAuth credentials are not configured" });
+    return;
+  }
+  const state = base64Url(crypto.randomBytes(24));
+  oauthSessions.set(state, { expiresAt: Date.now() + 10 * 60 * 1000 });
+  setCookie(response, "pepper_oauth_state", state, { secure: appUrl.startsWith("https://"), maxAge: 600 });
+  const authorize = new URL("https://discord.com/oauth2/authorize");
+  authorize.searchParams.set("client_id", discordClientId);
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("redirect_uri", discordRedirectUri);
+  authorize.searchParams.set("scope", "identify");
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("prompt", "select_account");
+  redirect(response, authorize.toString());
+}
+
+async function finishDiscordAuth(request, response, url) {
+  const state = url.searchParams.get("state");
+  const cookies = parseCookies(request);
+  const oauthSession = oauthSessions.get(state);
+  if (!state || cookies.pepper_oauth_state !== state || !oauthSession || oauthSession.expiresAt < Date.now()) {
+    redirect(response, "/?discord_error=invalid_state");
+    return;
+  }
+  oauthSessions.delete(state);
+  if (url.searchParams.get("error")) {
+    redirect(response, "/?discord_error=authorization_denied");
+    return;
+  }
+  const code = url.searchParams.get("code");
+  if (!code) {
+    redirect(response, "/?discord_error=missing_code");
+    return;
+  }
+
+  try {
+    const tokenResponse = await fetch("https://discord.com/api/oauth2/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: discordClientId,
+        client_secret: discordClientSecret,
+        code,
+        grant_type: "authorization_code",
+        redirect_uri: discordRedirectUri
+      })
+    });
+    const tokens = await tokenResponse.json();
+    if (!tokenResponse.ok) {
+      throw new Error("Discord token exchange failed");
+    }
+    const profileResponse = await fetch("https://discord.com/api/users/@me", {
+      headers: { Authorization: `Bearer ${tokens.access_token}` }
+    });
+    const profile = await profileResponse.json();
+    if (!profileResponse.ok) {
+      throw new Error("Discord profile lookup failed");
+    }
+    const connectionId = base64Url(crypto.randomBytes(24));
+    discordConnections.set(connectionId, {
+      profile: {
+        id: profile.id,
+        username: profile.username,
+        globalName: profile.global_name
+      },
+      expiresAt: Date.now() + 10 * 60 * 1000
+    });
+    setCookie(response, "pepper_discord_connection", connectionId, {
+      secure: appUrl.startsWith("https://"),
+      maxAge: 600
+    });
+    redirect(response, "/?discord_connected=1");
+  } catch (error) {
+    console.error(error);
+    redirect(response, "/?discord_error=connection_failed");
+  }
+}
+
+function getDiscordConnection(request, response) {
+  const connectionId = parseCookies(request).pepper_discord_connection;
+  const connection = discordConnections.get(connectionId);
+  if (!connection || connection.expiresAt < Date.now()) {
+    sendJson(response, 404, { error: "No connected Discord account" });
+    return;
+  }
+  sendJson(response, 200, connection.profile);
+}
+
+function disconnectDiscord(request, response) {
+  const connectionId = parseCookies(request).pepper_discord_connection;
+  discordConnections.delete(connectionId);
+  setCookie(response, "pepper_discord_connection", "", { maxAge: 0 });
+  sendJson(response, 200, { disconnected: true });
 }
 
 async function readRequestBody(request, limit = 1_000_000) {
@@ -460,6 +594,22 @@ async function requestHandler(request, response) {
   }
   if (request.method === "POST" && url.pathname === "/api/paypal/webhook") {
     await handlePayPalWebhook(request, response);
+    return;
+  }
+  if (request.method === "GET" && url.pathname === "/auth/discord/start") {
+    await startDiscordAuth(request, response);
+    return;
+  }
+  if (request.method === "GET" && url.pathname === "/auth/discord/callback") {
+    await finishDiscordAuth(request, response, url);
+    return;
+  }
+  if (request.method === "GET" && url.pathname === "/api/discord/profile") {
+    getDiscordConnection(request, response);
+    return;
+  }
+  if (request.method === "POST" && url.pathname === "/api/discord/disconnect") {
+    disconnectDiscord(request, response);
     return;
   }
   if (request.method === "GET" || request.method === "HEAD") {

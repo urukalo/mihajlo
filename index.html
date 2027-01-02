@@ -166,6 +166,16 @@
           <input id="signin_email" name="email" type="email" autocomplete="email" required>
           <label for="signin_password">Password</label>
           <input id="signin_password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+          <div class="minecraft_connection" id="discord_connection">
+            <div>
+              <span>Discord account</span>
+              <strong id="discord_connection_status">Not connected</strong>
+            </div>
+            <button class="minecraft_connect_button" id="discord_connect_button" type="button">Connect Discord</button>
+          </div>
+          <label for="signin_minecraft_username">Minecraft username</label>
+          <input id="signin_minecraft_username" name="minecraft_username" type="text" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]+">
+          <small class="auth_hint">Connect Discord, then enter your Minecraft username. The username is not ownership-verified.</small>
           <button class="auth_submit" type="submit">Create account</button>
         </form>
         <p class="auth_status" id="auth_status" aria-live="polite"></p>
@@ -196,9 +206,12 @@
       const authStatus = document.getElementById("auth_status");
       const loginForm = document.getElementById("login_form");
       const signinForm = document.getElementById("signin_form");
+      const discordConnectButton = document.getElementById("discord_connect_button");
+      const discordConnectionStatus = document.getElementById("discord_connection_status");
       const authButtons = document.querySelectorAll("[data-auth-mode]");
       const authCloseButtons = document.querySelectorAll("[data-auth-close]");
       let lastAuthTrigger = null;
+      let pendingDiscordProfile = null;
 
       function openAuth(mode, trigger) {
         lastAuthTrigger = trigger;
@@ -259,6 +272,22 @@
         } catch {
           return false;
         }
+
+        async function loadDiscordConnection() {
+          try {
+            const response = await fetch("/api/discord/profile", { credentials: "same-origin" });
+            if (!response.ok) return;
+            pendingDiscordProfile = await response.json();
+            discordConnectionStatus.textContent = `Connected: ${pendingDiscordProfile.username}`;
+            discordConnectButton.textContent = "Reconnect Discord";
+          } catch {
+            pendingDiscordProfile = null;
+          }
+        }
+
+        discordConnectButton.addEventListener("click", () => {
+          window.location.href = "/auth/discord/start";
+        });
       }
 
       signinForm.addEventListener("submit", async (event) => {
@@ -269,6 +298,7 @@
         const username = String(data.get("username")).trim().toLowerCase();
         const email = String(data.get("email")).trim().toLowerCase();
         const password = String(data.get("password"));
+        const minecraftUsername = String(data.get("minecraft_username")).trim();
         const accounts = readAccounts();
         if (accounts.some((account) => account.username === username)) {
           authStatus.textContent = "That username already exists.";
@@ -278,7 +308,17 @@
           authStatus.textContent = "That email already has an account.";
           return;
         }
-        accounts.push({ username, email, passwordHash: await passwordHash(password) });
+        if (minecraftUsername && !pendingDiscordProfile) {
+          authStatus.textContent = "Connect Discord before saving a Minecraft username.";
+          return;
+        }
+        accounts.push({
+          username,
+          email,
+          passwordHash: await passwordHash(password),
+          discordProfile: pendingDiscordProfile,
+          minecraftUsername: minecraftUsername || null
+        });
         if (!saveAccounts(accounts)) {
           authStatus.textContent = "Unable to save the account in this browser.";
           return;
@@ -299,7 +339,10 @@
           authStatus.textContent = "Username or password is incorrect.";
           return;
         }
-        authStatus.textContent = `Welcome back, ${account.username}.`;
+        const minecraft = account.minecraftUsername
+          ? ` Minecraft: ${account.minecraftUsername}.`
+          : "";
+        authStatus.textContent = `Welcome back, ${account.username}.${minecraft}`;
         loginForm.reset();
       });
 
@@ -324,9 +367,18 @@
         }
       });
 
+      const discordConnectionQuery = new URLSearchParams(window.location.search);
+      if (discordConnectionQuery.has("discord_connected")) {
+        openAuth("signin", null);
+        loadDiscordConnection();
+      } else if (discordConnectionQuery.has("discord_error")) {
+        openAuth("signin", null);
+        authStatus.textContent = "Minecraft account connection failed. Please try again.";
+      }
+
       const matrixCanvas = document.getElementById("matrix_canvas");
       const matrixContext = matrixCanvas.getContext("2d");
-      const matrixCharacters = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const matrixCharacters = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホABCDEFGHIJKLMNOPQRSTUVWXYZ234";
       const matrixFontSize = 12;
       let matrixDrops = [];
       let matrixColumns = 0;
