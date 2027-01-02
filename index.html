@@ -15,7 +15,7 @@
 
     <nav class="desktop_navbar" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="Pepper PVP home">
-        <span class="brand_mark">🌶️</span>
+        <span class="brand_mark"><img class="brand_logo" src="media/pepper-logo.png" alt=""></span>
         <span>PEPPER PVP</span>
       </a>
       <div class="nav_links">
@@ -27,7 +27,7 @@
 
     <div class="mobile_navbar">
       <a class="brand" href="#home">
-        <span class="brand_mark">🌶️</span>
+        <span class="brand_mark"><img class="brand_logo" src="media/pepper-logo.png" alt=""></span>
         <span>PEPPER PVP</span>
       </a>
       <button class="icon" id="mobile_navbar_toggle" type="button" aria-label="Toggle navigation" aria-controls="mobile_navbar_links" aria-expanded="false">
@@ -40,14 +40,6 @@
       </div>
     </div>
 
-    <aside class="matrix_sidebar" aria-label="Matrix scroll navigation">
-      <button class="matrix_scroll_rail" id="matrix_scroll_rail" type="button" aria-label="Scroll page">
-        <span class="matrix_scroll_track"></span>
-        <span class="matrix_scroll_thumb" id="matrix_scroll_thumb"></span>
-      </button>
-      <span class="matrix_scroll_percent" id="matrix_scroll_percent">00%</span>
-    </aside>
-
     <main id="home">
       <section class="hero">
         <div class="hero_copy">
@@ -57,7 +49,7 @@
           <div class="hero_actions">
             <button class="primary_action" id="copy_server_ip" type="button">
               <span>SERVER IP</span>
-              <strong>copy here</strong>
+              <strong>play.example.com</strong>
               <i class="fa fa-copy"></i>
             </button>
           </div>
@@ -67,8 +59,14 @@
           <div class="core_orbit orbit_one"></div>
           <div class="core_orbit orbit_two"></div>
           <div class="core_orbit orbit_three"></div>
+          <span class="orbit_particle" style="--radius: 10.5rem; --duration: 8s; --delay: -1s;"></span>
+          <span class="orbit_particle" style="--radius: 12rem; --duration: 11s; --delay: -4s;"></span>
+          <span class="orbit_particle" style="--radius: 8.5rem; --duration: 7s; --delay: -5.5s;"></span>
+          <span class="orbit_particle" style="--radius: 13.5rem; --duration: 14s; --delay: -9s;"></span>
+          <span class="orbit_particle" style="--radius: 9.5rem; --duration: 9s; --delay: -7s;"></span>
+          <span class="orbit_particle" style="--radius: 11.5rem; --duration: 12s; --delay: -10s;"></span>
           <div class="core_sphere">
-            <span>🌶️</span>
+            <img src="media/pepper-logo.png" alt="Pepper PVP pepper logo">
           </div>
         </div>
       </section>
@@ -119,12 +117,8 @@
         }
       });
 
-      const matrixSidebar = document.querySelector(".matrix_sidebar");
       const matrixCanvas = document.getElementById("matrix_canvas");
       const matrixContext = matrixCanvas.getContext("2d");
-      const matrixRail = document.getElementById("matrix_scroll_rail");
-      const matrixThumb = document.getElementById("matrix_scroll_thumb");
-      const matrixPercent = document.getElementById("matrix_scroll_percent");
       const matrixCharacters = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホABCDEFGHIJKLMNOPQRSTUVWXYZ";
       const matrixFontSize = 12;
       let matrixDrops = [];
@@ -171,54 +165,8 @@
         requestAnimationFrame(drawMatrix);
       }
 
-      function updateMatrixScroll() {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
-        const percent = Math.round(progress * 100);
-        matrixThumb.style.transform = `translateY(${progress * (matrixRail.clientHeight - matrixThumb.clientHeight)}px)`;
-        matrixPercent.textContent = `${String(percent).padStart(2, "0")}%`;
-      }
-
-      function scrollFromMatrixRail(event) {
-        const rect = matrixRail.getBoundingClientRect();
-        const progress = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        window.scrollTo({ top: scrollable * progress, behavior: "auto" });
-      }
-
-      matrixRail.addEventListener("pointerdown", (event) => {
-        event.preventDefault();
-        matrixRail.setPointerCapture(event.pointerId);
-        matrixRail.classList.add("is-dragging");
-        scrollFromMatrixRail(event);
-      });
-
-      matrixRail.addEventListener("pointermove", (event) => {
-        if (matrixRail.hasPointerCapture(event.pointerId)) {
-          scrollFromMatrixRail(event);
-        }
-      });
-
-      matrixRail.addEventListener("pointerup", (event) => {
-        matrixRail.classList.remove("is-dragging");
-        if (matrixRail.hasPointerCapture(event.pointerId)) {
-          matrixRail.releasePointerCapture(event.pointerId);
-        }
-      });
-
-      matrixRail.addEventListener("pointercancel", () => {
-        matrixRail.classList.remove("is-dragging");
-      });
-
-      matrixSidebar.addEventListener("wheel", (event) => {
-        event.preventDefault();
-        window.scrollBy({ top: event.deltaY * 1.35, behavior: "smooth" });
-      }, { passive: false });
-
       window.addEventListener("resize", resizeMatrix);
-      window.addEventListener("scroll", updateMatrixScroll, { passive: true });
       resizeMatrix();
-      updateMatrixScroll();
       drawMatrix();
     </script>
   </body>
