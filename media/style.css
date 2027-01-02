@@ -145,6 +145,11 @@ main {
   gap: 3rem;
 }
 
+.hero_copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
 .eyebrow,
 .section_index {
   color: var(--cyan);
@@ -393,11 +398,15 @@ main {
 }
 
 .hero_core {
-  position: relative;
+  position: sticky;
+  top: 9.5rem;
   display: grid;
   width: min(38vw, 31rem);
   aspect-ratio: 1;
-  margin: auto;
+  margin: 0 auto;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
   place-items: center;
 }
 
@@ -928,8 +937,17 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .hero_copy,
   .hero_core {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .hero_core {
+    position: relative;
+    top: auto;
     width: min(78vw, 28rem);
+    align-self: auto;
   }
 
   .system_cards {
