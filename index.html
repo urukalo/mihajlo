@@ -382,6 +382,8 @@
       const matrixFontSize = 12;
       let matrixDrops = [];
       let matrixColumns = 0;
+      let matrixColumnCharacters = [];
+      let matrixCharacterNextChange = [];
 
       function resizeMatrix() {
         const ratio = window.devicePixelRatio || 1;
@@ -394,13 +396,15 @@
         matrixDrops = Array.from({ length: matrixColumns }, () =>
           Math.floor(Math.random() * -30)
         );
+        matrixColumnCharacters = Array.from({ length: matrixColumns }, randomMatrixCharacter);
+        matrixCharacterNextChange = Array(matrixColumns).fill(0);
       }
 
       function randomMatrixCharacter() {
         return matrixCharacters[Math.floor(Math.random() * matrixCharacters.length)];
       }
 
-      function drawMatrix() {
+      function drawMatrix(timestamp) {
         matrixContext.fillStyle = "rgba(3, 5, 12, .12)";
         matrixContext.fillRect(0, 0, window.innerWidth, window.innerHeight);
         matrixContext.font = `700 ${matrixFontSize}px "Space Mono", monospace`;
@@ -408,7 +412,11 @@
         for (let column = 0; column < matrixColumns; column += 1) {
           const x = column * matrixFontSize;
           const y = matrixDrops[column] * matrixFontSize;
-          const character = randomMatrixCharacter();
+          if (timestamp >= matrixCharacterNextChange[column]) {
+            matrixColumnCharacters[column] = randomMatrixCharacter();
+            matrixCharacterNextChange[column] = timestamp + 180 + Math.random() * 270;
+          }
+          const character = matrixColumnCharacters[column];
           matrixContext.fillStyle = Math.random() > .88 ? "#ffffff" : "#35f3ff";
           matrixContext.shadowColor = "#35f3ff";
           matrixContext.shadowBlur = Math.random() > .9 ? 12 : 4;
