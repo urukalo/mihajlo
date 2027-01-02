@@ -24,6 +24,8 @@
         <a class="desktop_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
         <a class="desktop_navbar_link" href="https://marketplace.example.com">Marketplace</a>
         <a class="desktop_navbar_link nav_accent" href="https://discord.gg/h6FkEYSUWT">Discord</a>
+        <button class="desktop_navbar_link auth_nav_button" type="button" data-auth-mode="login">Login</button>
+        <button class="desktop_navbar_link auth_nav_button" type="button" data-auth-mode="signin">Sign in</button>
       </div>
     </nav>
 
@@ -39,6 +41,8 @@
         <a class="mobile_navbar_link" href="https://minecraft.wiki/">MC Wiki</a>
         <a class="mobile_navbar_link" href="https://marketplace.example.com">Marketplace</a>
         <a class="mobile_navbar_link" href="https://discord.gg/h6FkEYSUWT">Discord</a>
+        <button class="mobile_navbar_link auth_nav_button" type="button" data-auth-mode="login">Login</button>
+        <button class="mobile_navbar_link auth_nav_button" type="button" data-auth-mode="signin">Sign in</button>
       </div>
     </div>
 
@@ -137,6 +141,37 @@
       </section>
     </main>
 
+    <div class="auth_overlay" id="auth_overlay" hidden>
+      <div class="auth_backdrop" data-auth-close></div>
+      <section class="auth_modal" role="dialog" aria-modal="true" aria-labelledby="auth_title">
+        <button class="auth_close" type="button" aria-label="Close account window" data-auth-close>&times;</button>
+        <div class="auth_header">
+          <span class="auth_index">ACCOUNT SYSTEM</span>
+          <h2 id="auth_title">LOGIN</h2>
+          <p id="auth_description">Enter your account details.</p>
+        </div>
+
+        <form class="auth_form" id="login_form" novalidate>
+          <label for="login_username">Username</label>
+          <input id="login_username" name="username" type="text" autocomplete="username" required>
+          <label for="login_password">Password</label>
+          <input id="login_password" name="password" type="password" autocomplete="current-password" required>
+          <button class="auth_submit" type="submit">Login</button>
+        </form>
+
+        <form class="auth_form" id="signin_form" hidden novalidate>
+          <label for="signin_username">Username</label>
+          <input id="signin_username" name="username" type="text" autocomplete="username" minlength="3" required>
+          <label for="signin_email">Email</label>
+          <input id="signin_email" name="email" type="email" autocomplete="email" required>
+          <label for="signin_password">Password</label>
+          <input id="signin_password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+          <button class="auth_submit" type="submit">Create account</button>
+        </form>
+        <p class="auth_status" id="auth_status" aria-live="polite"></p>
+      </section>
+    </div>
+
     <script>
       const mobileNavbarToggle = document.getElementById("mobile_navbar_toggle");
       const mobileNavbarLinks = document.getElementById("mobile_navbar_links");
@@ -153,6 +188,119 @@
           mobileNavbarToggle.setAttribute("aria-expanded", "false");
           mobileNavbarLinks.classList.remove("is-open");
         }
+      });
+
+      const authOverlay = document.getElementById("auth_overlay");
+      const authTitle = document.getElementById("auth_title");
+      const authDescription = document.getElementById("auth_description");
+      const authStatus = document.getElementById("auth_status");
+      const loginForm = document.getElementById("login_form");
+      const signinForm = document.getElementById("signin_form");
+      const authButtons = document.querySelectorAll("[data-auth-mode]");
+      const authCloseButtons = document.querySelectorAll("[data-auth-close]");
+      let lastAuthTrigger = null;
+
+      function openAuth(mode, trigger) {
+        lastAuthTrigger = trigger;
+        authStatus.textContent = "";
+        loginForm.hidden = mode !== "login";
+        signinForm.hidden = mode !== "signin";
+        authTitle.textContent = mode === "login" ? "LOGIN" : "SIGN IN";
+        authDescription.textContent = mode === "login"
+          ? "Enter your saved account details."
+          : "Create a new account stored on this browser.";
+        authOverlay.hidden = false;
+        document.body.classList.add("auth_open");
+        const firstInput = authOverlay.querySelector(`${mode === "login" ? "#login" : "#signin"}_username`);
+        firstInput.focus();
+      }
+
+      function closeAuth() {
+        authOverlay.hidden = true;
+        document.body.classList.remove("auth_open");
+        authStatus.textContent = "";
+        if (lastAuthTrigger) lastAuthTrigger.focus();
+      }
+
+      authButtons.forEach((button) => {
+        button.addEventListener("click", () => openAuth(button.dataset.authMode, button));
+      });
+      authCloseButtons.forEach((button) => button.addEventListener("click", closeAuth));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !authOverlay.hidden) closeAuth();
+      });
+
+      async function passwordHash(password) {
+        if (window.crypto?.subtle) {
+          const bytes = new TextEncoder().encode(password);
+          const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+          return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+        }
+        let hash = 2166136261;
+        for (const character of password) {
+          hash ^= character.charCodeAt(0);
+          hash = Math.imul(hash, 16777619);
+        }
+        return `fallback-${(hash >>> 0).toString(16)}`;
+      }
+
+      function readAccounts() {
+        try {
+          return JSON.parse(localStorage.getItem("pepper_accounts") || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function saveAccounts(accounts) {
+        try {
+          localStorage.setItem("pepper_accounts", JSON.stringify(accounts));
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      signinForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        authStatus.textContent = "";
+        if (!signinForm.reportValidity()) return;
+        const data = new FormData(signinForm);
+        const username = String(data.get("username")).trim().toLowerCase();
+        const email = String(data.get("email")).trim().toLowerCase();
+        const password = String(data.get("password"));
+        const accounts = readAccounts();
+        if (accounts.some((account) => account.username === username)) {
+          authStatus.textContent = "That username already exists.";
+          return;
+        }
+        if (accounts.some((account) => account.email === email)) {
+          authStatus.textContent = "That email already has an account.";
+          return;
+        }
+        accounts.push({ username, email, passwordHash: await passwordHash(password) });
+        if (!saveAccounts(accounts)) {
+          authStatus.textContent = "Unable to save the account in this browser.";
+          return;
+        }
+        authStatus.textContent = "Account created and saved on this browser.";
+        signinForm.reset();
+      });
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        authStatus.textContent = "";
+        if (!loginForm.reportValidity()) return;
+        const data = new FormData(loginForm);
+        const username = String(data.get("username")).trim().toLowerCase();
+        const passwordDigest = await passwordHash(String(data.get("password")));
+        const account = readAccounts().find((item) => item.username === username);
+        if (!account || account.passwordHash !== passwordDigest) {
+          authStatus.textContent = "Username or password is incorrect.";
+          return;
+        }
+        authStatus.textContent = `Welcome back, ${account.username}.`;
+        loginForm.reset();
       });
 
       const copyServerIpButton = document.getElementById("copy_server_ip");
